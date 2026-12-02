@@ -63,7 +63,7 @@ const serviceCategories: ServiceCategory[] = [
             },
             {
                 title: "De Rantau / Digital Nomad Visa",
-                description: "Official MDEC Malaysia Nomad Pass processing for digital and non-digital remote workers and freelancers to live and work in Malaysia for up to 24 months (renewable up to 4 years).",
+                description: "Official MDEC Malaysia Nomad Pass processing for digital and non-digital remote workers and freelancers to live and work in Malaysia for up to 4 years (initial 3–12 months, renewable up to 48 months).",
                 icon: <Globe size={32} className="text-[#c9a84c]" />,
                 link: "/services/de-rantau-digital-nomad-visa"
             },

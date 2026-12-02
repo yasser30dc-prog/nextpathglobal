@@ -111,7 +111,7 @@ export default function DeRantauDigitalNomadVisa() {
                         </h1>
 
                         <p className="text-lg md:text-2xl text-white/90 mb-10 leading-relaxed max-w-3xl mx-auto drop-shadow-md font-light">
-                            Live, travel, and work remotely in Malaysia for up to 24 months (with MDEC&apos;s enhanced pathway up to 4 years) under the official DE Rantau Nomad Pass for digital and non-digital professionals worldwide.
+                            Live, travel, and work remotely in Malaysia for up to 4 years under MDEC&apos;s Enhanced DE Rantau Nomad Pass Framework (effective December 1, 2026) for digital and non-digital professionals worldwide.
                         </p>
 
                         <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
@@ -145,7 +145,7 @@ export default function DeRantauDigitalNomadVisa() {
                         <div className="p-4 bg-white rounded-2xl shadow-sm border border-gray-100 flex flex-col items-center">
                             <Clock className="text-primary mb-2" size={32} />
                             <h4 className="font-bold text-gray-900 text-lg">Pass Validity</h4>
-                            <p className="text-sm text-gray-600">3–12 months (Renewable up to 2–4 years)</p>
+                            <p className="text-sm text-gray-600">3–12 months (Renewable up to 4 years)</p>
                         </div>
                         <div className="p-4 bg-white rounded-2xl shadow-sm border border-gray-100 flex flex-col items-center">
                             <Globe className="text-primary mb-2" size={32} />
@@ -160,7 +160,7 @@ export default function DeRantauDigitalNomadVisa() {
                         <div className="p-4 bg-white rounded-2xl shadow-sm border border-gray-100 flex flex-col items-center">
                             <DollarSign className="text-primary mb-2" size={32} />
                             <h4 className="font-bold text-gray-900 text-lg">Income Threshold</h4>
-                            <p className="text-sm text-gray-600">USD 24k/yr (Tech) | USD 60k/yr (Non-Tech)</p>
+                            <p className="text-sm text-gray-600">USD 36k/yr (Tech) | USD 60k/yr (Non-Tech)</p>
                         </div>
                     </div>
                 </div>
@@ -370,21 +370,21 @@ export default function DeRantauDigitalNomadVisa() {
                                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                                 <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-center">
                                                     <span className="block text-xs font-bold uppercase tracking-wider text-emerald-800 mb-1">
-                                                        Digital Professional
+                                                        Digital / Tech Professional
                                                     </span>
                                                     <span className="text-2xl font-black text-emerald-700">
-                                                        USD 24,000
+                                                        USD 36,000
                                                     </span>
                                                     <span className="block text-xs font-semibold text-emerald-700 mt-0.5">
-                                                        (~3,370,000 BDT / year)
+                                                        (~5,050,000 BDT / year)
                                                     </span>
                                                     <span className="block text-xs text-emerald-600 mt-1">
-                                                        Minimum annual income (USD 2,000/month)
+                                                        Minimum annual income (USD 3,000/month)
                                                     </span>
                                                 </div>
                                                 <div className="p-4 rounded-xl bg-amber-50 border border-amber-200 text-center">
                                                     <span className="block text-xs font-bold uppercase tracking-wider text-amber-800 mb-1">
-                                                        Non-Digital Professional
+                                                        Non-Digital / Non-Tech Professional
                                                     </span>
                                                     <span className="text-2xl font-black text-amber-700">
                                                         USD 60,000
@@ -397,6 +397,9 @@ export default function DeRantauDigitalNomadVisa() {
                                                     </span>
                                                 </div>
                                             </div>
+                                            <p className="text-xs text-gray-500 mt-3 text-center">
+                                                Updated under MDEC&apos;s Enhanced DE Rantau Nomad Pass Framework (effective December 1, 2026) — applies to both new applications and renewals.
+                                            </p>
                                         </td>
                                     </tr>
 
@@ -415,7 +418,7 @@ export default function DeRantauDigitalNomadVisa() {
                                                 <div className="p-4 rounded-xl bg-gray-50 border border-gray-200">
                                                     <span className="font-bold text-gray-900 block mb-1">Eligible Dependents &amp; Validity:</span>
                                                     <p>Legal spouse, children under 18, disabled children, and biological parents of main applicant.</p>
-                                                    <p className="text-xs text-gray-500 mt-1">Initial 3–12 months pass; renewable for another 12 months (up to 4 years total under MDEC&apos;s enhanced framework).</p>
+                                                    <p className="text-xs text-gray-500 mt-1">Initial 3–12 months pass; renewable up to 48 months (4 years) total under MDEC&apos;s Enhanced Framework (Renewal Eligibility Report required from Year 3).</p>
                                                 </div>
                                             </div>
                                         </td>

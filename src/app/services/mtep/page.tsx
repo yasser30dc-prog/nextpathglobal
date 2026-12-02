@@ -685,8 +685,8 @@ export default function MTEPPage() {
                                     <ul className="text-sm space-y-2 text-white/80">
                                         <li>- Work remotely for overseas employers or clients</li>
                                         <li>- Cannot register a local business or hire local staff</li>
-                                        <li>- Income requirement: USD 24,000 / year</li>
-                                        <li>- Duration: 3 to 12 months (renewable up to 2 years)</li>
+                                        <li>- Income requirement: USD 36,000/yr (Tech) | USD 60,000/yr (Non-Tech)</li>
+                                        <li>- Duration: 3 to 12 months (renewable up to 4 years)</li>
                                     </ul>
                                     <Link
                                         href="/services/de-rantau-digital-nomad-visa"

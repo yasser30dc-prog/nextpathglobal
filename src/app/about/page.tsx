@@ -550,7 +550,7 @@ export default function About() {
                             <ul className="space-y-2.5 text-xs text-gray-600 mb-6">
                                 <li className="flex items-center gap-2">
                                     <CheckCircle size={14} className="text-primary" />
-                                    <span><strong>De Rantau:</strong> 12-24 months nomad pass for remote talents</span>
+                                    <span><strong>De Rantau:</strong> 3–12 months nomad pass (renewable up to 4 years) for remote talents</span>
                                 </li>
                                 <li className="flex items-center gap-2">
                                     <CheckCircle size={14} className="text-primary" />
