@@ -4,7 +4,7 @@ import React from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowLeft, ArrowRight, CheckCircle2, FileText, DollarSign, MapPin } from "lucide-react";
+import { ArrowLeft, ArrowRight, CheckCircle2, FileText, DollarSign, MapPin, CreditCard } from "lucide-react";
 import { CountryData } from "../../data/countries";
 
 interface DestinationCardProps {
@@ -228,6 +228,15 @@ const CountryPageTemplate: React.FC<CountryPageTemplateProps> = ({ country, back
                                 Let NextPath Global handle your {country.name} visa application with expertise.
                             </p>
                             <div className="space-y-3">
+                                {backLink === "/services/tourist-visa/from-malaysia" && country.slug !== "east-timor" && (
+                                    <Link
+                                        href={`/payment-methods?country=${country.slug}`}
+                                        className="w-full bg-gray-900 hover:bg-gray-800 text-white font-bold py-3 px-6 rounded-lg transition-all shadow-lg hover:shadow-xl flex items-center justify-center gap-2"
+                                    >
+                                        <CreditCard size={18} />
+                                        Pay Visa Fee Online (Stripe)
+                                    </Link>
+                                )}
                                 <Link
                                     href="/contact"
                                     className="block w-full bg-primary hover:bg-primary-hover text-white font-bold py-3 px-6 rounded-lg transition-all shadow-lg hover:shadow-xl"

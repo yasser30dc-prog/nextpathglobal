@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { Suspense, useEffect, useMemo, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { motion } from "framer-motion";
 import {
     ShieldCheck,
@@ -16,11 +17,16 @@ import {
     AlertCircle,
     MessageCircle,
     Sparkles,
+    Search,
+    Clock,
+    Plane,
 } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 import {
     STRIPE_SERVICES,
+    VISA_REGIONS,
+    VisaRegion,
     SupportedCurrency,
     formatStripeAmount,
 } from "@/lib/stripe-catalog";
@@ -36,9 +42,14 @@ interface CreatedInvoiceResult {
     invoicePdf: string | null;
 }
 
-export default function PaymentMethods() {
+function PaymentMethodsContent() {
+    const searchParams = useSearchParams();
+    const countryParam = searchParams.get("country")?.toLowerCase().trim() || "";
+
     const [activeTab, setActiveTab] = useState<"checkout" | "invoice">("checkout");
     const [currency, setCurrency] = useState<SupportedCurrency>("myr");
+    const [searchQuery, setSearchQuery] = useState("");
+    const [selectedRegion, setSelectedRegion] = useState<"All" | VisaRegion>("All");
 
     // Optional client info for Checkout tab
     const [checkoutName, setCheckoutName] = useState("");
@@ -59,6 +70,32 @@ export default function PaymentMethods() {
     const [invoiceLoading, setInvoiceLoading] = useState(false);
     const [invoiceError, setInvoiceError] = useState<string | null>(null);
     const [createdInvoice, setCreatedInvoice] = useState<CreatedInvoiceResult | null>(null);
+
+    useEffect(() => {
+        if (!countryParam) return;
+        const matched = STRIPE_SERVICES.find(
+            (s) => s.countrySlug === countryParam || s.id === countryParam
+        );
+        if (matched) {
+            setSearchQuery(matched.countryName);
+            setSelectedRegion("All");
+            setInvoiceServiceId(matched.id);
+        }
+    }, [countryParam]);
+
+    const filteredServices = useMemo(() => {
+        const q = searchQuery.trim().toLowerCase();
+        return STRIPE_SERVICES.filter((item) => {
+            const matchesRegion = selectedRegion === "All" || item.category === selectedRegion;
+            const matchesQuery =
+                !q ||
+                item.countryName.toLowerCase().includes(q) ||
+                item.name.toLowerCase().includes(q) ||
+                item.feeNote.toLowerCase().includes(q) ||
+                item.countrySlug.toLowerCase().includes(q);
+            return matchesRegion && matchesQuery;
+        });
+    }, [searchQuery, selectedRegion]);
 
     const handlePayNow = async (serviceId: string) => {
         setCheckoutError(null);
@@ -156,13 +193,13 @@ export default function PaymentMethods() {
                     <div className="text-center max-w-4xl mx-auto">
                         <span className="inline-flex items-center gap-2 py-1.5 px-4 rounded-full bg-white/15 text-white font-semibold text-sm mb-6 backdrop-blur-sm border border-white/20">
                             <Lock size={15} className="text-secondary" />
-                            <span>Secured by Stripe — PCI-DSS Level 1</span>
+                            <span>Secured by Stripe — Tourist Visa (From Malaysia) &amp; Invoicing</span>
                         </span>
                         <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-4 text-white drop-shadow-lg leading-tight">
                             Online Payments &amp; <span className="text-secondary">Invoicing</span>
                         </h1>
                         <p className="text-white/85 max-w-2xl mx-auto text-lg drop-shadow-md">
-                            Pay securely in <strong>MYR</strong> or <strong>USD</strong> via Cards, Malaysian FPX, GrabPay, and Wallets — or generate an official Stripe Hosted Invoice emailed directly to you.
+                            Pay your <strong>Tourist Visa (From Malaysia)</strong> fee or service charge securely in <strong>MYR</strong> or <strong>USD</strong> via Cards, FPX, and Wallets — or generate an official Stripe Hosted Invoice.
                         </p>
                     </div>
                 </div>
@@ -172,7 +209,7 @@ export default function PaymentMethods() {
 
             {/* Trust Strip */}
             <section className="container mx-auto px-6 -mt-6 relative z-20 mb-12">
-                <div className="max-w-5xl mx-auto bg-white rounded-2xl shadow-lg border border-gray-100 p-5 grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+                <div className="max-w-6xl mx-auto bg-white rounded-2xl shadow-lg border border-gray-100 p-5 grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
                     <div className="flex flex-col items-center gap-1">
                         <ShieldCheck className="text-primary" size={24} />
                         <span className="text-sm font-bold text-gray-900">Powered by Stripe</span>
@@ -181,12 +218,12 @@ export default function PaymentMethods() {
                     <div className="flex flex-col items-center gap-1">
                         <CreditCard className="text-primary" size={24} />
                         <span className="text-sm font-bold text-gray-900">Flexible Methods</span>
-                        <span className="text-xs text-gray-500">Visa, Mastercard, FPX, Wallets</span>
+                        <span className="text-xs text-gray-500">Visa, Mastercard, FPX, Link</span>
                     </div>
                     <div className="flex flex-col items-center gap-1">
                         <Globe className="text-primary" size={24} />
                         <span className="text-sm font-bold text-gray-900">MYR &amp; USD</span>
-                        <span className="text-xs text-gray-500">Multi-currency support</span>
+                        <span className="text-xs text-gray-500">40 Visa Destinations</span>
                     </div>
                     <div className="flex flex-col items-center gap-1">
                         <FileText className="text-primary" size={24} />
@@ -197,8 +234,8 @@ export default function PaymentMethods() {
             </section>
 
             {/* Controls: Mode Tabs & Currency Toggle */}
-            <section className="container mx-auto px-6 mb-10">
-                <div className="max-w-5xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+            <section className="container mx-auto px-6 mb-8">
+                <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
                     {/* Tab Switcher */}
                     <div className="inline-flex bg-white p-1.5 rounded-2xl border border-gray-200 shadow-sm w-full md:w-auto">
                         <button
@@ -210,8 +247,8 @@ export default function PaymentMethods() {
                                     : "text-gray-600 hover:text-gray-900"
                             }`}
                         >
-                            <CreditCard size={18} />
-                            Pay Online Now
+                            <Plane size={18} />
+                            Tourist Visa (From Malaysia)
                         </button>
                         <button
                             type="button"
@@ -260,7 +297,7 @@ export default function PaymentMethods() {
 
             {/* Main Content */}
             <section className="container mx-auto px-6">
-                <div className="max-w-5xl mx-auto">
+                <div className="max-w-6xl mx-auto">
                     {activeTab === "checkout" ? (
                         <motion.div
                             key="checkout-tab"
@@ -269,11 +306,11 @@ export default function PaymentMethods() {
                             transition={{ duration: 0.35 }}
                         >
                             {/* Optional Client Details Bar */}
-                            <div className="bg-white rounded-2xl border border-gray-200 p-6 mb-8 shadow-sm">
+                            <div className="bg-white rounded-2xl border border-gray-200 p-6 mb-6 shadow-sm">
                                 <div className="flex items-center gap-2 mb-3">
                                     <Sparkles size={18} className="text-primary" />
                                     <h2 className="text-base font-bold text-gray-900">
-                                        Optional Client Details (Pre-fills your Stripe Receipt &amp; Invoice)
+                                        Optional Applicant Details (Pre-fills your Stripe Receipt &amp; Official PDF Invoice)
                                     </h2>
                                 </div>
                                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -281,7 +318,7 @@ export default function PaymentMethods() {
                                         type="text"
                                         value={checkoutName}
                                         onChange={(e) => setCheckoutName(e.target.value)}
-                                        placeholder="Full Name (optional)"
+                                        placeholder="Applicant Full Name (optional)"
                                         className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-gray-900 focus:border-primary focus:outline-none"
                                     />
                                     <input
@@ -295,9 +332,62 @@ export default function PaymentMethods() {
                                         type="text"
                                         value={checkoutReference}
                                         onChange={(e) => setCheckoutReference(e.target.value)}
-                                        placeholder="Passport / Case Ref (optional)"
+                                        placeholder="Passport No. / Travel Date (optional)"
                                         className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-gray-900 focus:border-primary focus:outline-none"
                                     />
+                                </div>
+                            </div>
+
+                            {/* Search & Region Filters */}
+                            <div className="bg-white rounded-2xl border border-gray-200 p-5 mb-6 shadow-sm space-y-4">
+                                <div className="flex flex-col md:flex-row gap-4 items-center justify-between">
+                                    <div className="relative w-full md:max-w-md">
+                                        <Search
+                                            size={18}
+                                            className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400"
+                                        />
+                                        <input
+                                            type="text"
+                                            value={searchQuery}
+                                            onChange={(e) => setSearchQuery(e.target.value)}
+                                            placeholder="Search country (e.g., Thailand, China, UK, Schengen, Japan)..."
+                                            className="w-full bg-gray-50 border border-gray-200 rounded-xl pl-10 pr-4 py-2.5 text-sm text-gray-900 focus:border-primary focus:outline-none"
+                                        />
+                                    </div>
+                                    <div className="flex flex-wrap gap-2 w-full md:w-auto justify-start md:justify-end">
+                                        {VISA_REGIONS.map((region) => (
+                                            <button
+                                                key={region}
+                                                type="button"
+                                                onClick={() => setSelectedRegion(region)}
+                                                className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all ${
+                                                    selectedRegion === region
+                                                        ? "bg-primary text-white shadow-sm"
+                                                        : "bg-gray-100 text-gray-600 hover:bg-gray-200"
+                                                }`}
+                                            >
+                                                {region}
+                                            </button>
+                                        ))}
+                                    </div>
+                                </div>
+                                <div className="flex items-center justify-between text-xs text-gray-500">
+                                    <span>
+                                        Showing <strong>{filteredServices.length}</strong> of{" "}
+                                        <strong>{STRIPE_SERVICES.length}</strong> Tourist Visa (From Malaysia) options
+                                    </span>
+                                    {searchQuery && (
+                                        <button
+                                            type="button"
+                                            onClick={() => {
+                                                setSearchQuery("");
+                                                setSelectedRegion("All");
+                                            }}
+                                            className="text-primary font-semibold hover:underline"
+                                        >
+                                            Clear filter
+                                        </button>
+                                    )}
                                 </div>
                             </div>
 
@@ -308,81 +398,111 @@ export default function PaymentMethods() {
                                 </div>
                             )}
 
-                            {/* Fixed-Price Service Cards */}
-                            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                                {STRIPE_SERVICES.map((service) => {
-                                    const isLoading = loadingServiceId === service.id;
-                                    return (
-                                        <div
-                                            key={service.id}
-                                            className="bg-white rounded-3xl border border-gray-200 p-7 shadow-sm hover:shadow-xl hover:border-primary/40 transition-all flex flex-col justify-between"
-                                        >
-                                            <div>
-                                                <div className="flex items-center justify-between gap-2 mb-4">
-                                                    <span className="text-xs font-bold uppercase tracking-wider text-primary bg-blue-50 px-3 py-1 rounded-full">
-                                                        {service.category}
-                                                    </span>
-                                                    {service.badge && (
-                                                        <span className="text-xs font-bold text-amber-800 bg-amber-100 px-3 py-1 rounded-full">
-                                                            {service.badge}
-                                                        </span>
-                                                    )}
-                                                </div>
-
-                                                <h3 className="text-xl font-extrabold text-gray-900 mb-2">
-                                                    {service.name}
-                                                </h3>
-                                                <p className="text-sm text-gray-600 leading-relaxed mb-5">
-                                                    {service.shortDescription}
-                                                </p>
-
-                                                <div className="mb-5 pb-5 border-b border-gray-100">
-                                                    <div className="text-3xl font-black text-gray-900">
-                                                        {formatStripeAmount(service.amounts[currency], currency)}
-                                                    </div>
-                                                    <div className="text-xs text-gray-500 mt-1">
-                                                        One-time payment • Official Stripe PDF invoice included
-                                                    </div>
-                                                </div>
-
-                                                <ul className="space-y-2.5 mb-7">
-                                                    {service.features.map((feat, idx) => (
-                                                        <li
-                                                            key={idx}
-                                                            className="flex items-start gap-2.5 text-sm text-gray-700"
-                                                        >
-                                                            <CheckCircle2
-                                                                size={17}
-                                                                className="text-emerald-600 shrink-0 mt-0.5"
-                                                            />
-                                                            <span>{feat}</span>
-                                                        </li>
-                                                    ))}
-                                                </ul>
-                                            </div>
-
-                                            <button
-                                                type="button"
-                                                onClick={() => handlePayNow(service.id)}
-                                                disabled={loadingServiceId !== null}
-                                                className="w-full py-3.5 px-6 rounded-full bg-primary hover:bg-primary-hover text-white font-bold text-sm transition-all shadow-md hover:shadow-lg flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed"
+                            {/* Tourist Visa Service Cards */}
+                            {filteredServices.length === 0 ? (
+                                <div className="bg-white rounded-3xl border border-gray-200 p-12 text-center">
+                                    <p className="text-gray-600 mb-4">
+                                        No tourist visa matched &ldquo;{searchQuery}&rdquo;.
+                                    </p>
+                                    <button
+                                        type="button"
+                                        onClick={() => {
+                                            setSearchQuery("");
+                                            setSelectedRegion("All");
+                                        }}
+                                        className="px-5 py-2.5 rounded-full bg-primary text-white text-sm font-bold"
+                                    >
+                                        Show All Destinations
+                                    </button>
+                                </div>
+                            ) : (
+                                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                                    {filteredServices.map((service) => {
+                                        const isLoading = loadingServiceId === service.id;
+                                        return (
+                                            <div
+                                                key={service.id}
+                                                className="bg-white rounded-3xl border border-gray-200 p-6 shadow-sm hover:shadow-xl hover:border-primary/40 transition-all flex flex-col justify-between"
                                             >
-                                                {isLoading ? (
-                                                    <>
-                                                        <Loader2 size={18} className="animate-spin" />
-                                                        Redirecting to Stripe...
-                                                    </>
-                                                ) : (
-                                                    <>
-                                                        Pay {formatStripeAmount(service.amounts[currency], currency)}
-                                                        <ArrowRight size={17} />
-                                                    </>
-                                                )}
-                                            </button>
-                                        </div>
-                                    );
-                                })}
-                            </div>
+                                                <div>
+                                                    <div className="flex items-center justify-between gap-2 mb-3">
+                                                        <span
+                                                            className={`text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full ${
+                                                                service.feeType === "Service Charge"
+                                                                    ? "text-amber-800 bg-amber-100"
+                                                                    : "text-primary bg-blue-50"
+                                                            }`}
+                                                        >
+                                                            {service.feeType}
+                                                        </span>
+                                                        {service.badge && (
+                                                            <span className="text-[11px] font-bold text-emerald-800 bg-emerald-100 px-2.5 py-1 rounded-full">
+                                                                {service.badge}
+                                                            </span>
+                                                        )}
+                                                    </div>
+
+                                                    <h3 className="text-lg font-extrabold text-gray-900 mb-1.5">
+                                                        {service.name}
+                                                    </h3>
+                                                    <p className="text-xs text-gray-600 leading-relaxed mb-4">
+                                                        {service.feeNote}
+                                                    </p>
+
+                                                    <div className="mb-4 pb-4 border-b border-gray-100 flex items-baseline justify-between gap-2">
+                                                        <div className="text-2xl font-black text-gray-900">
+                                                            {formatStripeAmount(service.amounts[currency], currency)}
+                                                        </div>
+                                                        <div className="flex items-center gap-1 text-xs text-gray-500">
+                                                            <Clock size={13} className="text-primary" />
+                                                            <span>{service.processingTime}</span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <div className="space-y-2.5">
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => handlePayNow(service.id)}
+                                                        disabled={loadingServiceId !== null}
+                                                        className="w-full py-3 px-5 rounded-full bg-primary hover:bg-primary-hover text-white font-bold text-sm transition-all shadow-md hover:shadow-lg flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed"
+                                                    >
+                                                        {isLoading ? (
+                                                            <>
+                                                                <Loader2 size={16} className="animate-spin" />
+                                                                Redirecting to Stripe...
+                                                            </>
+                                                        ) : (
+                                                            <>
+                                                                Pay {formatStripeAmount(service.amounts[currency], currency)}
+                                                                <ArrowRight size={16} />
+                                                            </>
+                                                        )}
+                                                    </button>
+                                                    <div className="flex items-center justify-between text-xs px-1">
+                                                        <Link
+                                                            href={`/services/tourist-visa/from-malaysia/${service.countrySlug}`}
+                                                            className="text-gray-500 hover:text-primary font-medium hover:underline"
+                                                        >
+                                                            View visa requirements
+                                                        </Link>
+                                                        <button
+                                                            type="button"
+                                                            onClick={() => {
+                                                                setInvoiceServiceId(service.id);
+                                                                setActiveTab("invoice");
+                                                            }}
+                                                            className="text-primary font-semibold hover:underline"
+                                                        >
+                                                            Get Invoice
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        );
+                                    })}
+                                </div>
+                            )}
                         </motion.div>
                     ) : (
                         <motion.div
@@ -400,7 +520,7 @@ export default function PaymentMethods() {
                                     Generate &amp; Email an Official Stripe Invoice
                                 </h2>
                                 <p className="text-gray-600 text-sm md:text-base">
-                                    Need an official invoice for your company, sponsor, or personal records before paying? Choose a service or enter your agreed custom quote below and Stripe will email a hosted payment invoice immediately.
+                                    Choose any Tourist Visa (From Malaysia) service or select Custom Quoted Fee (for Study Abroad, MM2H, PVIP, DE Rantau, MTEP, or group packages) to receive an official Stripe Hosted Invoice by email.
                                 </p>
                             </div>
 
@@ -422,11 +542,15 @@ export default function PaymentMethods() {
                                                 Invoice Sent to {invoiceEmail}!
                                             </h3>
                                             <p className="text-sm text-emerald-800 mt-1">
-                                                Invoice <strong>{createdInvoice.invoiceNumber || createdInvoice.invoiceId}</strong> for{" "}
+                                                Invoice{" "}
+                                                <strong>
+                                                    {createdInvoice.invoiceNumber || createdInvoice.invoiceId}
+                                                </strong>{" "}
+                                                for{" "}
                                                 <strong>
                                                     {formatStripeAmount(
                                                         createdInvoice.amountDue,
-                                                        (createdInvoice.currency === "usd" ? "usd" : "myr")
+                                                        createdInvoice.currency === "usd" ? "usd" : "myr"
                                                     )}
                                                 </strong>{" "}
                                                 has been emailed and is ready for online payment.
@@ -512,21 +636,21 @@ export default function PaymentMethods() {
                                         </div>
                                         <div>
                                             <label className="block text-sm font-semibold text-gray-700 mb-2">
-                                                Service / Package <span className="text-red-500">*</span>
+                                                Service / Visa Destination <span className="text-red-500">*</span>
                                             </label>
                                             <select
                                                 value={invoiceServiceId}
                                                 onChange={(e) => setInvoiceServiceId(e.target.value)}
                                                 className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-gray-900 focus:border-primary focus:outline-none"
                                             >
+                                                <option value="custom">
+                                                    Custom Quoted Fee (Study Abroad / MM2H / PVIP / Group Visa)
+                                                </option>
                                                 {STRIPE_SERVICES.map((svc) => (
                                                     <option key={svc.id} value={svc.id}>
                                                         {svc.name} ({formatStripeAmount(svc.amounts[currency], currency)})
                                                     </option>
                                                 ))}
-                                                <option value="custom">
-                                                    Custom Quoted Package / Consultancy Fee
-                                                </option>
                                             </select>
                                         </div>
                                     </div>
@@ -542,7 +666,7 @@ export default function PaymentMethods() {
                                                     required
                                                     value={customTitle}
                                                     onChange={(e) => setCustomTitle(e.target.value)}
-                                                    placeholder="e.g., MM2H Application Stage 1 Retainer"
+                                                    placeholder="e.g., MM2H Consultation / Group Thailand Visa (3 Pax)"
                                                     className="w-full bg-white border border-gray-200 rounded-xl px-4 py-3 text-gray-900 focus:border-primary focus:outline-none"
                                                 />
                                             </div>
@@ -558,7 +682,7 @@ export default function PaymentMethods() {
                                                     step="0.01"
                                                     value={customAmount}
                                                     onChange={(e) => setCustomAmount(e.target.value)}
-                                                    placeholder={currency === "myr" ? "e.g., 1500" : "e.g., 350"}
+                                                    placeholder={currency === "myr" ? "e.g., 960" : "e.g., 220"}
                                                     className="w-full bg-white border border-gray-200 rounded-xl px-4 py-3 text-gray-900 focus:border-primary focus:outline-none"
                                                 />
                                             </div>
@@ -574,7 +698,7 @@ export default function PaymentMethods() {
                                                 type="text"
                                                 value={invoiceReference}
                                                 onChange={(e) => setInvoiceReference(e.target.value)}
-                                                placeholder="e.g., Intake Sept 2026 / Passport #..."
+                                                placeholder="e.g., Passport No. / Travel Date"
                                                 className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-gray-900 focus:border-primary focus:outline-none"
                                             />
                                         </div>
@@ -624,7 +748,7 @@ export default function PaymentMethods() {
                                 Need Assistance or Prefer Direct Bank Transfer?
                             </h3>
                             <p className="text-sm text-gray-600">
-                                Contact our Kuala Lumpur or Dhaka accounts desk for corporate wire details, installment plans, or B2B partner settlements. View our{" "}
+                                Contact our Kuala Lumpur or Dhaka accounts desk for corporate wire details, multi-applicant discounts, or B2B partner settlements. View our{" "}
                                 <Link href="/refund-policy" className="text-primary font-semibold hover:underline">
                                     Refund Policy
                                 </Link>
@@ -655,5 +779,19 @@ export default function PaymentMethods() {
                 </div>
             </section>
         </div>
+    );
+}
+
+export default function PaymentMethods() {
+    return (
+        <Suspense
+            fallback={
+                <div className="min-h-screen bg-slate-50 pt-36 pb-24 px-6 flex items-center justify-center">
+                    <Loader2 size={40} className="text-primary animate-spin" />
+                </div>
+            }
+        >
+            <PaymentMethodsContent />
+        </Suspense>
     );
 }

@@ -4,7 +4,6 @@ import {
     isSupportedCurrency,
 } from "@/lib/stripe-catalog";
 import {
-    isStripeTestMode,
     StripeApiError,
     StripeCheckoutSessionResponse,
     stripeRequest,
@@ -30,7 +29,7 @@ export async function POST(req: NextRequest) {
         const service = getServiceById(serviceId);
         if (!service) {
             return NextResponse.json(
-                { error: "Please select a valid NextPath Global service." },
+                { error: "Please select a valid Tourist Visa service." },
                 { status: 400 }
             );
         }
@@ -50,30 +49,25 @@ export async function POST(req: NextRequest) {
         }
 
         const siteUrl = getSiteUrl(req);
-        const testMode = isStripeTestMode();
-        const priceId = testMode ? service.sandboxPriceId : service.livePriceId;
 
-        const lineItem = priceId
-            ? {
-                  price: priceId,
-                  quantity: 1,
-              }
-            : {
-                  price_data: {
-                      currency: rawCurrency,
-                      unit_amount: service.amounts[rawCurrency],
-                      product_data: {
-                          name: service.name,
-                          description: service.shortDescription,
-                      },
-                  },
-                  quantity: 1,
-              };
+        const lineItem = {
+            price_data: {
+                currency: rawCurrency,
+                unit_amount: service.amounts[rawCurrency],
+                product_data: {
+                    name: service.name,
+                    description: service.shortDescription,
+                },
+            },
+            quantity: 1,
+        };
 
         const metadata: Record<string, string> = {
             service_id: service.id,
+            country_slug: service.countrySlug,
             service_name: service.name,
             service_category: service.category,
+            fee_type: service.feeType,
             source: "nextpathglobal.my",
         };
         if (customerName) metadata.customer_name = customerName;
