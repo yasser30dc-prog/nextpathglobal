@@ -1,16 +1,142 @@
 "use client";
 
+import { useState } from "react";
 import { motion } from "framer-motion";
-import { Construction, ArrowLeft } from "lucide-react";
+import {
+    ShieldCheck,
+    CreditCard,
+    FileText,
+    CheckCircle2,
+    ArrowRight,
+    Lock,
+    Globe,
+    Loader2,
+    ExternalLink,
+    Download,
+    AlertCircle,
+    MessageCircle,
+    Sparkles,
+} from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
+import {
+    STRIPE_SERVICES,
+    SupportedCurrency,
+    formatStripeAmount,
+} from "@/lib/stripe-catalog";
+
+interface CreatedInvoiceResult {
+    invoiceId: string;
+    invoiceNumber: string | null;
+    status: string | null;
+    currency: string;
+    amountDue: number;
+    dueDate: number | null;
+    hostedInvoiceUrl: string | null;
+    invoicePdf: string | null;
+}
 
 export default function PaymentMethods() {
+    const [activeTab, setActiveTab] = useState<"checkout" | "invoice">("checkout");
+    const [currency, setCurrency] = useState<SupportedCurrency>("myr");
+
+    // Optional client info for Checkout tab
+    const [checkoutName, setCheckoutName] = useState("");
+    const [checkoutEmail, setCheckoutEmail] = useState("");
+    const [checkoutReference, setCheckoutReference] = useState("");
+    const [loadingServiceId, setLoadingServiceId] = useState<string | null>(null);
+    const [checkoutError, setCheckoutError] = useState<string | null>(null);
+
+    // Hosted Invoice request form state
+    const [invoiceServiceId, setInvoiceServiceId] = useState<string>(STRIPE_SERVICES[0].id);
+    const [customTitle, setCustomTitle] = useState("");
+    const [customAmount, setCustomAmount] = useState("");
+    const [invoiceName, setInvoiceName] = useState("");
+    const [invoiceEmail, setInvoiceEmail] = useState("");
+    const [invoicePhone, setInvoicePhone] = useState("");
+    const [invoiceReference, setInvoiceReference] = useState("");
+    const [invoiceDaysDue, setInvoiceDaysDue] = useState("7");
+    const [invoiceLoading, setInvoiceLoading] = useState(false);
+    const [invoiceError, setInvoiceError] = useState<string | null>(null);
+    const [createdInvoice, setCreatedInvoice] = useState<CreatedInvoiceResult | null>(null);
+
+    const handlePayNow = async (serviceId: string) => {
+        setCheckoutError(null);
+        setLoadingServiceId(serviceId);
+
+        try {
+            const response = await fetch("/api/stripe/checkout", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    serviceId,
+                    currency,
+                    customerName: checkoutName,
+                    customerEmail: checkoutEmail,
+                    referenceNote: checkoutReference,
+                }),
+            });
+
+            const data = await response.json();
+            if (!response.ok) {
+                throw new Error(data.error || "Could not start Stripe Checkout.");
+            }
+
+            if (data.url) {
+                window.location.href = data.url;
+            } else {
+                throw new Error("Stripe Checkout URL was not returned.");
+            }
+        } catch (err) {
+            setCheckoutError(
+                err instanceof Error ? err.message : "Something went wrong. Please try again."
+            );
+            setLoadingServiceId(null);
+        }
+    };
+
+    const handleCreateInvoice = async (e: React.FormEvent) => {
+        e.preventDefault();
+        setInvoiceError(null);
+        setCreatedInvoice(null);
+        setInvoiceLoading(true);
+
+        try {
+            const response = await fetch("/api/stripe/invoices", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    customerName: invoiceName,
+                    customerEmail: invoiceEmail,
+                    customerPhone: invoicePhone,
+                    serviceId: invoiceServiceId,
+                    customTitle,
+                    customAmount: invoiceServiceId === "custom" ? Number(customAmount) : undefined,
+                    currency,
+                    referenceNote: invoiceReference,
+                    daysUntilDue: Number(invoiceDaysDue),
+                }),
+            });
+
+            const data = await response.json();
+            if (!response.ok) {
+                throw new Error(data.error || "Unable to generate invoice.");
+            }
+
+            setCreatedInvoice(data as CreatedInvoiceResult);
+        } catch (err) {
+            setInvoiceError(
+                err instanceof Error ? err.message : "Unable to generate invoice right now."
+            );
+        } finally {
+            setInvoiceLoading(false);
+        }
+    };
+
     return (
-        <div className="min-h-screen bg-white pb-20 overflow-hidden">
-            {/* Hero Section with Cover Photo */}
-            <section className="relative min-h-[50vh] flex items-center justify-center overflow-hidden">
-                {/* Background Image */}
+        <div className="min-h-screen bg-slate-50 pb-24 overflow-hidden">
+            {/* Hero Section */}
+            <section className="relative min-h-[52vh] flex items-center justify-center overflow-hidden">
                 <div className="absolute inset-0 z-0">
                     <Image
                         src="/assets/payment-methods/payment-cover.png"
@@ -22,56 +148,511 @@ export default function PaymentMethods() {
                         quality={90}
                     />
                 </div>
-                {/* Dark Gradient Overlay */}
-                <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/50 to-black/80 z-[1]" />
-                {/* Decorative blur accents */}
-                <div className="absolute top-20 right-20 w-96 h-96 bg-primary/20 rounded-full blur-[120px] z-[2]" />
-                <div className="absolute bottom-10 left-10 w-72 h-72 bg-secondary/15 rounded-full blur-[100px] z-[2]" />
+                <div className="absolute inset-0 bg-gradient-to-b from-black/75 via-black/60 to-black/85 z-[1]" />
+                <div className="absolute top-20 right-20 w-96 h-96 bg-primary/25 rounded-full blur-[120px] z-[2]" />
+                <div className="absolute bottom-10 left-10 w-72 h-72 bg-secondary/20 rounded-full blur-[100px] z-[2]" />
 
                 <div className="container mx-auto px-6 relative z-10 pt-32 pb-16">
                     <div className="text-center max-w-4xl mx-auto">
-                        <span className="inline-block py-1.5 px-4 rounded-full bg-white/15 text-white font-semibold text-sm mb-6 backdrop-blur-sm border border-white/20">
-                            Secure Payments
+                        <span className="inline-flex items-center gap-2 py-1.5 px-4 rounded-full bg-white/15 text-white font-semibold text-sm mb-6 backdrop-blur-sm border border-white/20">
+                            <Lock size={15} className="text-secondary" />
+                            <span>Secured by Stripe — PCI-DSS Level 1</span>
                         </span>
                         <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-4 text-white drop-shadow-lg leading-tight">
-                            Payment <span className="text-secondary">Methods</span>
+                            Online Payments &amp; <span className="text-secondary">Invoicing</span>
                         </h1>
                         <p className="text-white/85 max-w-2xl mx-auto text-lg drop-shadow-md">
-                            NextPath Global Sdn Bhd — Secure, transparent, and convenient payment methods for all consulting services.
+                            Pay securely in <strong>MYR</strong> or <strong>USD</strong> via Cards, Malaysian FPX, GrabPay, and Wallets — or generate an official Stripe Hosted Invoice emailed directly to you.
                         </p>
                     </div>
                 </div>
 
-                {/* Bottom fade into content */}
-                <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-white to-transparent z-[3]" />
+                <div className="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-slate-50 to-transparent z-[3]" />
             </section>
 
-            {/* Under Construction Section */}
-            <section className="container mx-auto px-6 mt-16">
-                <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.8, delay: 0.2 }}
-                    className="max-w-2xl mx-auto text-center"
-                >
-                    <div className="bg-gray-50 rounded-3xl p-12 md:p-16 border border-gray-100 shadow-md">
-                        <div className="w-24 h-24 bg-primary/10 rounded-full flex items-center justify-center text-primary mx-auto mb-6">
-                            <Construction size={48} />
-                        </div>
-                        <h2 className="text-3xl font-bold mb-4 text-gray-900">Under Construction</h2>
-                        <p className="text-xl text-gray-600 mb-8 leading-relaxed">
-                            We're working on bringing you detailed information about our payment methods.
-                            This page will be available soon with all the payment options we accept.
-                        </p>
-                        <Link
-                            href="/"
-                            className="inline-flex items-center gap-2 bg-primary hover:bg-primary-hover text-white font-bold py-3 px-8 rounded-full transition-all shadow-lg hover:shadow-xl"
-                        >
-                            <ArrowLeft size={20} />
-                            Back to Home
-                        </Link>
+            {/* Trust Strip */}
+            <section className="container mx-auto px-6 -mt-6 relative z-20 mb-12">
+                <div className="max-w-5xl mx-auto bg-white rounded-2xl shadow-lg border border-gray-100 p-5 grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+                    <div className="flex flex-col items-center gap-1">
+                        <ShieldCheck className="text-primary" size={24} />
+                        <span className="text-sm font-bold text-gray-900">Powered by Stripe</span>
+                        <span className="text-xs text-gray-500">Encrypted 3D Secure</span>
                     </div>
-                </motion.div>
+                    <div className="flex flex-col items-center gap-1">
+                        <CreditCard className="text-primary" size={24} />
+                        <span className="text-sm font-bold text-gray-900">Flexible Methods</span>
+                        <span className="text-xs text-gray-500">Visa, Mastercard, FPX, Wallets</span>
+                    </div>
+                    <div className="flex flex-col items-center gap-1">
+                        <Globe className="text-primary" size={24} />
+                        <span className="text-sm font-bold text-gray-900">MYR &amp; USD</span>
+                        <span className="text-xs text-gray-500">Multi-currency support</span>
+                    </div>
+                    <div className="flex flex-col items-center gap-1">
+                        <FileText className="text-primary" size={24} />
+                        <span className="text-sm font-bold text-gray-900">Official PDF Receipts</span>
+                        <span className="text-xs text-gray-500">Auto-issued on payment</span>
+                    </div>
+                </div>
+            </section>
+
+            {/* Controls: Mode Tabs & Currency Toggle */}
+            <section className="container mx-auto px-6 mb-10">
+                <div className="max-w-5xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+                    {/* Tab Switcher */}
+                    <div className="inline-flex bg-white p-1.5 rounded-2xl border border-gray-200 shadow-sm w-full md:w-auto">
+                        <button
+                            type="button"
+                            onClick={() => setActiveTab("checkout")}
+                            className={`flex-1 md:flex-none flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-bold text-sm transition-all ${
+                                activeTab === "checkout"
+                                    ? "bg-primary text-white shadow-md"
+                                    : "text-gray-600 hover:text-gray-900"
+                            }`}
+                        >
+                            <CreditCard size={18} />
+                            Pay Online Now
+                        </button>
+                        <button
+                            type="button"
+                            onClick={() => setActiveTab("invoice")}
+                            className={`flex-1 md:flex-none flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-bold text-sm transition-all ${
+                                activeTab === "invoice"
+                                    ? "bg-primary text-white shadow-md"
+                                    : "text-gray-600 hover:text-gray-900"
+                            }`}
+                        >
+                            <FileText size={18} />
+                            Request Stripe Invoice
+                        </button>
+                    </div>
+
+                    {/* Currency Switcher */}
+                    <div className="inline-flex items-center gap-2 bg-white px-3 py-1.5 rounded-2xl border border-gray-200 shadow-sm">
+                        <span className="text-xs font-semibold text-gray-500 uppercase tracking-wider px-2">
+                            Currency:
+                        </span>
+                        <button
+                            type="button"
+                            onClick={() => setCurrency("myr")}
+                            className={`px-4 py-2 rounded-xl text-sm font-bold transition-all ${
+                                currency === "myr"
+                                    ? "bg-primary text-white shadow-sm"
+                                    : "text-gray-600 hover:bg-gray-100"
+                            }`}
+                        >
+                            MYR (RM)
+                        </button>
+                        <button
+                            type="button"
+                            onClick={() => setCurrency("usd")}
+                            className={`px-4 py-2 rounded-xl text-sm font-bold transition-all ${
+                                currency === "usd"
+                                    ? "bg-primary text-white shadow-sm"
+                                    : "text-gray-600 hover:bg-gray-100"
+                            }`}
+                        >
+                            USD ($)
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            {/* Main Content */}
+            <section className="container mx-auto px-6">
+                <div className="max-w-5xl mx-auto">
+                    {activeTab === "checkout" ? (
+                        <motion.div
+                            key="checkout-tab"
+                            initial={{ opacity: 0, y: 12 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.35 }}
+                        >
+                            {/* Optional Client Details Bar */}
+                            <div className="bg-white rounded-2xl border border-gray-200 p-6 mb-8 shadow-sm">
+                                <div className="flex items-center gap-2 mb-3">
+                                    <Sparkles size={18} className="text-primary" />
+                                    <h2 className="text-base font-bold text-gray-900">
+                                        Optional Client Details (Pre-fills your Stripe Receipt &amp; Invoice)
+                                    </h2>
+                                </div>
+                                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                    <input
+                                        type="text"
+                                        value={checkoutName}
+                                        onChange={(e) => setCheckoutName(e.target.value)}
+                                        placeholder="Full Name (optional)"
+                                        className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-gray-900 focus:border-primary focus:outline-none"
+                                    />
+                                    <input
+                                        type="email"
+                                        value={checkoutEmail}
+                                        onChange={(e) => setCheckoutEmail(e.target.value)}
+                                        placeholder="Email for receipt (optional)"
+                                        className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-gray-900 focus:border-primary focus:outline-none"
+                                    />
+                                    <input
+                                        type="text"
+                                        value={checkoutReference}
+                                        onChange={(e) => setCheckoutReference(e.target.value)}
+                                        placeholder="Passport / Case Ref (optional)"
+                                        className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-gray-900 focus:border-primary focus:outline-none"
+                                    />
+                                </div>
+                            </div>
+
+                            {checkoutError && (
+                                <div className="mb-6 p-4 rounded-xl bg-red-50 border border-red-200 text-red-700 flex items-start gap-3 text-sm">
+                                    <AlertCircle size={18} className="shrink-0 mt-0.5" />
+                                    <span>{checkoutError}</span>
+                                </div>
+                            )}
+
+                            {/* Fixed-Price Service Cards */}
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                {STRIPE_SERVICES.map((service) => {
+                                    const isLoading = loadingServiceId === service.id;
+                                    return (
+                                        <div
+                                            key={service.id}
+                                            className="bg-white rounded-3xl border border-gray-200 p-7 shadow-sm hover:shadow-xl hover:border-primary/40 transition-all flex flex-col justify-between"
+                                        >
+                                            <div>
+                                                <div className="flex items-center justify-between gap-2 mb-4">
+                                                    <span className="text-xs font-bold uppercase tracking-wider text-primary bg-blue-50 px-3 py-1 rounded-full">
+                                                        {service.category}
+                                                    </span>
+                                                    {service.badge && (
+                                                        <span className="text-xs font-bold text-amber-800 bg-amber-100 px-3 py-1 rounded-full">
+                                                            {service.badge}
+                                                        </span>
+                                                    )}
+                                                </div>
+
+                                                <h3 className="text-xl font-extrabold text-gray-900 mb-2">
+                                                    {service.name}
+                                                </h3>
+                                                <p className="text-sm text-gray-600 leading-relaxed mb-5">
+                                                    {service.shortDescription}
+                                                </p>
+
+                                                <div className="mb-5 pb-5 border-b border-gray-100">
+                                                    <div className="text-3xl font-black text-gray-900">
+                                                        {formatStripeAmount(service.amounts[currency], currency)}
+                                                    </div>
+                                                    <div className="text-xs text-gray-500 mt-1">
+                                                        One-time payment • Official Stripe PDF invoice included
+                                                    </div>
+                                                </div>
+
+                                                <ul className="space-y-2.5 mb-7">
+                                                    {service.features.map((feat, idx) => (
+                                                        <li
+                                                            key={idx}
+                                                            className="flex items-start gap-2.5 text-sm text-gray-700"
+                                                        >
+                                                            <CheckCircle2
+                                                                size={17}
+                                                                className="text-emerald-600 shrink-0 mt-0.5"
+                                                            />
+                                                            <span>{feat}</span>
+                                                        </li>
+                                                    ))}
+                                                </ul>
+                                            </div>
+
+                                            <button
+                                                type="button"
+                                                onClick={() => handlePayNow(service.id)}
+                                                disabled={loadingServiceId !== null}
+                                                className="w-full py-3.5 px-6 rounded-full bg-primary hover:bg-primary-hover text-white font-bold text-sm transition-all shadow-md hover:shadow-lg flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed"
+                                            >
+                                                {isLoading ? (
+                                                    <>
+                                                        <Loader2 size={18} className="animate-spin" />
+                                                        Redirecting to Stripe...
+                                                    </>
+                                                ) : (
+                                                    <>
+                                                        Pay {formatStripeAmount(service.amounts[currency], currency)}
+                                                        <ArrowRight size={17} />
+                                                    </>
+                                                )}
+                                            </button>
+                                        </div>
+                                    );
+                                })}
+                            </div>
+                        </motion.div>
+                    ) : (
+                        <motion.div
+                            key="invoice-tab"
+                            initial={{ opacity: 0, y: 12 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.35 }}
+                            className="bg-white rounded-3xl border border-gray-200 p-7 md:p-10 shadow-sm"
+                        >
+                            <div className="mb-8">
+                                <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-primary bg-blue-50 px-3 py-1 rounded-full mb-3">
+                                    <FileText size={14} /> Stripe Hosted Invoicing
+                                </span>
+                                <h2 className="text-2xl md:text-3xl font-extrabold text-gray-900 mb-2">
+                                    Generate &amp; Email an Official Stripe Invoice
+                                </h2>
+                                <p className="text-gray-600 text-sm md:text-base">
+                                    Need an official invoice for your company, sponsor, or personal records before paying? Choose a service or enter your agreed custom quote below and Stripe will email a hosted payment invoice immediately.
+                                </p>
+                            </div>
+
+                            {invoiceError && (
+                                <div className="mb-6 p-4 rounded-xl bg-red-50 border border-red-200 text-red-700 flex items-start gap-3 text-sm">
+                                    <AlertCircle size={18} className="shrink-0 mt-0.5" />
+                                    <span>{invoiceError}</span>
+                                </div>
+                            )}
+
+                            {createdInvoice ? (
+                                <div className="p-6 md:p-8 rounded-2xl bg-emerald-50 border border-emerald-200 space-y-5">
+                                    <div className="flex items-start gap-4">
+                                        <div className="w-12 h-12 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+                                            <CheckCircle2 size={26} />
+                                        </div>
+                                        <div>
+                                            <h3 className="text-xl font-bold text-emerald-950">
+                                                Invoice Sent to {invoiceEmail}!
+                                            </h3>
+                                            <p className="text-sm text-emerald-800 mt-1">
+                                                Invoice <strong>{createdInvoice.invoiceNumber || createdInvoice.invoiceId}</strong> for{" "}
+                                                <strong>
+                                                    {formatStripeAmount(
+                                                        createdInvoice.amountDue,
+                                                        (createdInvoice.currency === "usd" ? "usd" : "myr")
+                                                    )}
+                                                </strong>{" "}
+                                                has been emailed and is ready for online payment.
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                    <div className="flex flex-wrap gap-3 pt-2">
+                                        {createdInvoice.hostedInvoiceUrl && (
+                                            <a
+                                                href={createdInvoice.hostedInvoiceUrl}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="inline-flex items-center gap-2 bg-primary hover:bg-primary-hover text-white font-bold px-6 py-3 rounded-full text-sm shadow-md transition-all"
+                                            >
+                                                Open &amp; Pay Hosted Invoice
+                                                <ExternalLink size={16} />
+                                            </a>
+                                        )}
+                                        {createdInvoice.invoicePdf && (
+                                            <a
+                                                href={createdInvoice.invoicePdf}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="inline-flex items-center gap-2 bg-white hover:bg-gray-50 text-gray-800 border border-gray-300 font-bold px-6 py-3 rounded-full text-sm transition-all"
+                                            >
+                                                <Download size={16} />
+                                                Download PDF
+                                            </a>
+                                        )}
+                                        <button
+                                            type="button"
+                                            onClick={() => setCreatedInvoice(null)}
+                                            className="inline-flex items-center gap-2 text-emerald-800 hover:underline font-semibold px-4 py-3 text-sm"
+                                        >
+                                            Create Another Invoice
+                                        </button>
+                                    </div>
+                                </div>
+                            ) : (
+                                <form onSubmit={handleCreateInvoice} className="space-y-6">
+                                    <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                                        <div>
+                                            <label className="block text-sm font-semibold text-gray-700 mb-2">
+                                                Client / Company Full Name <span className="text-red-500">*</span>
+                                            </label>
+                                            <input
+                                                type="text"
+                                                required
+                                                value={invoiceName}
+                                                onChange={(e) => setInvoiceName(e.target.value)}
+                                                placeholder="e.g., Ahmad Rahman"
+                                                className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-gray-900 focus:border-primary focus:outline-none"
+                                            />
+                                        </div>
+                                        <div>
+                                            <label className="block text-sm font-semibold text-gray-700 mb-2">
+                                                Email Address (Invoice Recipient) <span className="text-red-500">*</span>
+                                            </label>
+                                            <input
+                                                type="email"
+                                                required
+                                                value={invoiceEmail}
+                                                onChange={(e) => setInvoiceEmail(e.target.value)}
+                                                placeholder="client@example.com"
+                                                className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-gray-900 focus:border-primary focus:outline-none"
+                                            />
+                                        </div>
+                                    </div>
+
+                                    <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                                        <div>
+                                            <label className="block text-sm font-semibold text-gray-700 mb-2">
+                                                Phone / WhatsApp Number
+                                            </label>
+                                            <input
+                                                type="tel"
+                                                value={invoicePhone}
+                                                onChange={(e) => setInvoicePhone(e.target.value)}
+                                                placeholder="+60 11 ... or +880 1..."
+                                                className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-gray-900 focus:border-primary focus:outline-none"
+                                            />
+                                        </div>
+                                        <div>
+                                            <label className="block text-sm font-semibold text-gray-700 mb-2">
+                                                Service / Package <span className="text-red-500">*</span>
+                                            </label>
+                                            <select
+                                                value={invoiceServiceId}
+                                                onChange={(e) => setInvoiceServiceId(e.target.value)}
+                                                className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-gray-900 focus:border-primary focus:outline-none"
+                                            >
+                                                {STRIPE_SERVICES.map((svc) => (
+                                                    <option key={svc.id} value={svc.id}>
+                                                        {svc.name} ({formatStripeAmount(svc.amounts[currency], currency)})
+                                                    </option>
+                                                ))}
+                                                <option value="custom">
+                                                    Custom Quoted Package / Consultancy Fee
+                                                </option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    {invoiceServiceId === "custom" && (
+                                        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 p-5 rounded-2xl bg-blue-50/60 border border-blue-100">
+                                            <div>
+                                                <label className="block text-sm font-semibold text-gray-700 mb-2">
+                                                    Service / Quote Description <span className="text-red-500">*</span>
+                                                </label>
+                                                <input
+                                                    type="text"
+                                                    required
+                                                    value={customTitle}
+                                                    onChange={(e) => setCustomTitle(e.target.value)}
+                                                    placeholder="e.g., MM2H Application Stage 1 Retainer"
+                                                    className="w-full bg-white border border-gray-200 rounded-xl px-4 py-3 text-gray-900 focus:border-primary focus:outline-none"
+                                                />
+                                            </div>
+                                            <div>
+                                                <label className="block text-sm font-semibold text-gray-700 mb-2">
+                                                    Agreed Amount ({currency.toUpperCase()}) <span className="text-red-500">*</span>
+                                                </label>
+                                                <input
+                                                    type="number"
+                                                    required
+                                                    min="10"
+                                                    max="100000"
+                                                    step="0.01"
+                                                    value={customAmount}
+                                                    onChange={(e) => setCustomAmount(e.target.value)}
+                                                    placeholder={currency === "myr" ? "e.g., 1500" : "e.g., 350"}
+                                                    className="w-full bg-white border border-gray-200 rounded-xl px-4 py-3 text-gray-900 focus:border-primary focus:outline-none"
+                                                />
+                                            </div>
+                                        </div>
+                                    )}
+
+                                    <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                                        <div>
+                                            <label className="block text-sm font-semibold text-gray-700 mb-2">
+                                                Reference / Passport / Application ID (Optional)
+                                            </label>
+                                            <input
+                                                type="text"
+                                                value={invoiceReference}
+                                                onChange={(e) => setInvoiceReference(e.target.value)}
+                                                placeholder="e.g., Intake Sept 2026 / Passport #..."
+                                                className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-gray-900 focus:border-primary focus:outline-none"
+                                            />
+                                        </div>
+                                        <div>
+                                            <label className="block text-sm font-semibold text-gray-700 mb-2">
+                                                Payment Terms
+                                            </label>
+                                            <select
+                                                value={invoiceDaysDue}
+                                                onChange={(e) => setInvoiceDaysDue(e.target.value)}
+                                                className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-gray-900 focus:border-primary focus:outline-none"
+                                            >
+                                                <option value="3">Due in 3 Days</option>
+                                                <option value="7">Due in 7 Days (Standard)</option>
+                                                <option value="14">Due in 14 Days</option>
+                                                <option value="30">Due in 30 Days</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <button
+                                        type="submit"
+                                        disabled={invoiceLoading}
+                                        className="w-full md:w-auto px-8 py-4 rounded-full bg-primary hover:bg-primary-hover text-white font-bold text-base shadow-lg hover:shadow-xl transition-all inline-flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed"
+                                    >
+                                        {invoiceLoading ? (
+                                            <>
+                                                <Loader2 size={18} className="animate-spin" />
+                                                Generating Stripe Invoice...
+                                            </>
+                                        ) : (
+                                            <>
+                                                <FileText size={18} />
+                                                Generate &amp; Send Hosted Invoice ({currency.toUpperCase()})
+                                            </>
+                                        )}
+                                    </button>
+                                </form>
+                            )}
+                        </motion.div>
+                    )}
+
+                    {/* Help & Refund Policy Footer Note */}
+                    <div className="mt-12 bg-white rounded-3xl border border-gray-200 p-7 flex flex-col md:flex-row items-center justify-between gap-6">
+                        <div>
+                            <h3 className="text-lg font-bold text-gray-900 mb-1">
+                                Need Assistance or Prefer Direct Bank Transfer?
+                            </h3>
+                            <p className="text-sm text-gray-600">
+                                Contact our Kuala Lumpur or Dhaka accounts desk for corporate wire details, installment plans, or B2B partner settlements. View our{" "}
+                                <Link href="/refund-policy" className="text-primary font-semibold hover:underline">
+                                    Refund Policy
+                                </Link>
+                                .
+                            </p>
+                        </div>
+                        <div className="flex flex-wrap gap-3 shrink-0">
+                            <a
+                                href="https://wa.me/601116695249?text=Hello%20NextPath%20Global!%20I%20have%20a%20question%20about%20making%20a%20payment."
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold px-5 py-3 rounded-full text-sm shadow-sm transition-all"
+                            >
+                                <MessageCircle size={17} />
+                                WhatsApp KL Desk
+                            </a>
+                            <a
+                                href="https://wa.me/8801402179802?text=Hello%20NextPath%20Global%20Dhaka!%20I%20have%20a%20question%20about%20making%20a%20payment."
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-2 bg-gray-900 hover:bg-gray-800 text-white font-bold px-5 py-3 rounded-full text-sm shadow-sm transition-all"
+                            >
+                                <MessageCircle size={17} />
+                                WhatsApp Dhaka Desk
+                            </a>
+                        </div>
+                    </div>
+                </div>
             </section>
         </div>
     );

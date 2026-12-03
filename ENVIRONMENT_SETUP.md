@@ -44,3 +44,35 @@ If you see the error "Email service is not configured":
 ## Note
 
 The `.env.local` file is gitignored and should never be committed to version control for security reasons.
+
+---
+
+## Stripe Payments & Invoicing Configuration
+
+Add the following variables to `.env.local` (for local development) and to **Vercel → Project Settings → Environment Variables** (for production):
+
+```bash
+# Stripe Secret Key (use sk_test_... for Sandbox / Test Mode, sk_live_... for Live Mode)
+STRIPE_SECRET_KEY=sk_test_your_key_here
+
+# Stripe Publishable Key (pk_test_... or pk_live_...)
+NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=pk_test_your_key_here
+
+# Stripe Webhook Signing Secret (from Stripe Dashboard -> Developers -> Webhooks, or `stripe listen`)
+STRIPE_WEBHOOK_SECRET=whsec_your_signing_secret_here
+
+# Public site URL used for Checkout success/cancel redirects
+NEXT_PUBLIC_SITE_URL=https://nextpathglobal.my
+```
+
+### Stripe Webhook Endpoint Setup
+1. In your **Stripe Dashboard → Developers → Webhooks**, add an endpoint pointing to:
+   `https://nextpathglobal.my/api/stripe/webhook`
+2. Subscribe to these events:
+   - `checkout.session.completed`
+   - `invoice.paid`
+   - `invoice.payment_failed`
+   - `charge.refunded`
+3. Copy the signing secret (`whsec_...`) into `STRIPE_WEBHOOK_SECRET` in Vercel and `.env.local`.
+4. (Recommended) In **Stripe Dashboard → Settings → Branding**, upload the NextPath Global logo and brand color so all Checkout pages and Hosted Invoices reflect your branding.
+5. (Recommended) In **Stripe Dashboard → Settings → Payments → Payment methods**, ensure **Link**, **Cards**, **FPX**, **GrabPay**, **Apple Pay**, and **Google Pay** are enabled, and enable **Adaptive Pricing** under **Currencies** for international clients.
