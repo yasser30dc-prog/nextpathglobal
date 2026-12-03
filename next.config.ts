@@ -112,6 +112,16 @@ const nextConfig: NextConfig = {
         destination: '/become-a-partner',
         permanent: true,
       },
+      {
+        source: '/services/tourist-visa/from-bangladesh',
+        destination: '/services/tourist-visa',
+        permanent: true,
+      },
+      {
+        source: '/services/tourist-visa/from-bangladesh/:path*',
+        destination: '/services/tourist-visa',
+        permanent: true,
+      },
     ];
   },
   async headers() {

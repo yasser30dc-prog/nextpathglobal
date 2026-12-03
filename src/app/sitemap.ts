@@ -1,7 +1,6 @@
 import { MetadataRoute } from 'next';
 import { blogPosts } from '@/data/blog';
 import { institutions } from '@/data/institutions';
-import { bangladeshCountries } from '@/data/countries-bangladesh';
 
 export default function sitemap(): MetadataRoute.Sitemap {
     const baseUrl = 'https://nextpathglobal.my';
@@ -105,12 +104,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
             priority: 0.9,
         },
         {
-            url: `${baseUrl}/services/tourist-visa/from-bangladesh`,
-            lastModified: new Date('2026-07-22'),
-            changeFrequency: 'monthly',
-            priority: 0.8,
-        },
-        {
             url: `${baseUrl}/services/study-abroad`,
             lastModified: new Date('2026-01-25'),
             changeFrequency: 'monthly',
@@ -177,14 +170,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     const countryPages: MetadataRoute.Sitemap = countries.map((country) => ({
         url: `${baseUrl}/services/tourist-visa/from-malaysia/${country}`,
         lastModified: new Date('2026-02-17'),
-        changeFrequency: 'monthly' as const,
-        priority: 0.8,
-    }));
-
-    // ─── Bangladesh tourist visa country pages ───────────────────────────────
-    const bangladeshCountryPages: MetadataRoute.Sitemap = bangladeshCountries.map((country) => ({
-        url: `${baseUrl}/services/tourist-visa/from-bangladesh/${country.slug}`,
-        lastModified: new Date('2026-07-22'),
         changeFrequency: 'monthly' as const,
         priority: 0.8,
     }));
@@ -280,7 +265,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
         ...staticPages,
         ...servicePages,
         ...countryPages,
-        ...bangladeshCountryPages,
         ...blogPages,
         ...blogPostPages,
         ...studyMalaysiaPages,

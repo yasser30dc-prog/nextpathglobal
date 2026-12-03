@@ -228,7 +228,7 @@ const CountryPageTemplate: React.FC<CountryPageTemplateProps> = ({ country, back
                                 Let NextPath Global handle your {country.name} visa application with expertise.
                             </p>
                             <div className="space-y-3">
-                                {backLink === "/services/tourist-visa/from-malaysia" && country.slug !== "east-timor" && (
+                                {(backLink === "/services/tourist-visa" || backLink === "/services/tourist-visa/from-malaysia") && country.slug !== "east-timor" && (
                                     <Link
                                         href={`/payment-methods?country=${country.slug}`}
                                         className="w-full bg-gray-900 hover:bg-gray-800 text-white font-bold py-3 px-6 rounded-lg transition-all shadow-lg hover:shadow-xl flex items-center justify-center gap-2"

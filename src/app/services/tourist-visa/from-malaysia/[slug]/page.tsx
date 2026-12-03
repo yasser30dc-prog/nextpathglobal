@@ -62,7 +62,7 @@ export default async function CountryPage({ params }: PageProps) {
     return (
         <CountryPageTemplate 
             country={country} 
-            backLink="/services/tourist-visa/from-malaysia" 
+            backLink="/services/tourist-visa" 
         />
     );
 }
