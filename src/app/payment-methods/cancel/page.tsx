@@ -14,7 +14,7 @@ export default function PaymentCancelPage() {
                 <div>
                     <h1 className="text-3xl font-extrabold text-gray-900">Payment Cancelled</h1>
                     <p className="text-gray-600 mt-2">
-                        No charge was made to your card or bank account. You can return to the payment portal to try again, request an official Stripe invoice instead, or speak with our team.
+                        No charge was made to your account. You can return to the payment portal to try again or speak with our team on WhatsApp for assistance.
                     </p>
                 </div>
 

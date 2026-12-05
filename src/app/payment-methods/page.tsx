@@ -31,6 +31,8 @@ import {
     formatStripeAmount,
 } from "@/lib/stripe-catalog";
 
+const STRIPE_ENABLED = false;
+
 interface CreatedInvoiceResult {
     invoiceId: string;
     invoiceNumber: string | null;
@@ -226,13 +228,33 @@ function PaymentMethodsContent() {
                     <div className="text-center max-w-4xl mx-auto">
                         <span className="inline-flex items-center gap-2 py-1.5 px-4 rounded-full bg-white/15 text-white font-semibold text-sm mb-6 backdrop-blur-sm border border-white/20">
                             <Lock size={15} className="text-secondary" />
-                            <span>Secured by Stripe &amp; PayPal — Tourist Visa &amp; Invoicing</span>
+                            <span>
+                                {STRIPE_ENABLED
+                                    ? "Secured by Stripe & PayPal — Tourist Visa & Invoicing"
+                                    : "Secured by PayPal — Tourist Visa (From Malaysia)"}
+                            </span>
                         </span>
                         <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-4 text-white drop-shadow-lg leading-tight">
-                            Online Payments &amp; <span className="text-secondary">Invoicing</span>
+                            {STRIPE_ENABLED ? (
+                                <>
+                                    Online Payments &amp; <span className="text-secondary">Invoicing</span>
+                                </>
+                            ) : (
+                                <>
+                                    Online <span className="text-secondary">Payments</span>
+                                </>
+                            )}
                         </h1>
                         <p className="text-white/85 max-w-2xl mx-auto text-lg drop-shadow-md">
-                            Pay your <strong>Tourist Visa (From Malaysia)</strong> fee or service charge securely in <strong>MYR</strong> or <strong>USD</strong> via <strong>Stripe</strong> (Cards, FPX, Link) or <strong>PayPal</strong> — or generate an official Stripe Hosted Invoice.
+                            {STRIPE_ENABLED ? (
+                                <>
+                                    Pay your <strong>Tourist Visa (From Malaysia)</strong> fee or service charge securely in <strong>MYR</strong> or <strong>USD</strong> via <strong>Stripe</strong> (Cards, FPX, Link) or <strong>PayPal</strong> — or generate an official Stripe Hosted Invoice.
+                                </>
+                            ) : (
+                                <>
+                                    Pay your <strong>Tourist Visa (From Malaysia)</strong> fee or service charge securely in <strong>MYR</strong> or <strong>USD</strong> via <strong>PayPal</strong> (PayPal balance or debit/credit card).
+                                </>
+                            )}
                         </p>
                     </div>
                 </div>
@@ -245,13 +267,17 @@ function PaymentMethodsContent() {
                 <div className="max-w-6xl mx-auto bg-white rounded-2xl shadow-lg border border-gray-100 p-5 grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
                     <div className="flex flex-col items-center gap-1">
                         <ShieldCheck className="text-primary" size={24} />
-                        <span className="text-sm font-bold text-gray-900">Stripe &amp; PayPal</span>
-                        <span className="text-xs text-gray-500">Encrypted 3D Secure</span>
+                        <span className="text-sm font-bold text-gray-900">
+                            {STRIPE_ENABLED ? "Stripe & PayPal" : "Powered by PayPal"}
+                        </span>
+                        <span className="text-xs text-gray-500">Buyer Protection &amp; Encryption</span>
                     </div>
                     <div className="flex flex-col items-center gap-1">
                         <CreditCard className="text-primary" size={24} />
                         <span className="text-sm font-bold text-gray-900">Flexible Methods</span>
-                        <span className="text-xs text-gray-500">Cards, FPX, Link &amp; PayPal</span>
+                        <span className="text-xs text-gray-500">
+                            {STRIPE_ENABLED ? "Cards, FPX, Link & PayPal" : "PayPal Balance & Cards"}
+                        </span>
                     </div>
                     <div className="flex flex-col items-center gap-1">
                         <Globe className="text-primary" size={24} />
@@ -260,8 +286,8 @@ function PaymentMethodsContent() {
                     </div>
                     <div className="flex flex-col items-center gap-1">
                         <FileText className="text-primary" size={24} />
-                        <span className="text-sm font-bold text-gray-900">Official PDF Receipts</span>
-                        <span className="text-xs text-gray-500">Auto-issued on payment</span>
+                        <span className="text-sm font-bold text-gray-900">Instant Confirmation</span>
+                        <span className="text-xs text-gray-500">Email receipt on payment</span>
                     </div>
                 </div>
             </section>
@@ -270,32 +296,41 @@ function PaymentMethodsContent() {
             <section className="container mx-auto px-6 mb-8">
                 <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
                     {/* Tab Switcher */}
-                    <div className="inline-flex bg-white p-1.5 rounded-2xl border border-gray-200 shadow-sm w-full md:w-auto">
-                        <button
-                            type="button"
-                            onClick={() => setActiveTab("checkout")}
-                            className={`flex-1 md:flex-none flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-bold text-sm transition-all ${
-                                activeTab === "checkout"
-                                    ? "bg-primary text-white shadow-md"
-                                    : "text-gray-600 hover:text-gray-900"
-                            }`}
-                        >
-                            <Plane size={18} />
-                            Tourist Visa (From Malaysia)
-                        </button>
-                        <button
-                            type="button"
-                            onClick={() => setActiveTab("invoice")}
-                            className={`flex-1 md:flex-none flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-bold text-sm transition-all ${
-                                activeTab === "invoice"
-                                    ? "bg-primary text-white shadow-md"
-                                    : "text-gray-600 hover:text-gray-900"
-                            }`}
-                        >
-                            <FileText size={18} />
-                            Request Stripe Invoice
-                        </button>
-                    </div>
+                    {STRIPE_ENABLED ? (
+                        <div className="inline-flex bg-white p-1.5 rounded-2xl border border-gray-200 shadow-sm w-full md:w-auto">
+                            <button
+                                type="button"
+                                onClick={() => setActiveTab("checkout")}
+                                className={`flex-1 md:flex-none flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-bold text-sm transition-all ${
+                                    activeTab === "checkout"
+                                        ? "bg-primary text-white shadow-md"
+                                        : "text-gray-600 hover:text-gray-900"
+                                }`}
+                            >
+                                <Plane size={18} />
+                                Tourist Visa (From Malaysia)
+                            </button>
+                            <button
+                                type="button"
+                                onClick={() => setActiveTab("invoice")}
+                                className={`flex-1 md:flex-none flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-bold text-sm transition-all ${
+                                    activeTab === "invoice"
+                                        ? "bg-primary text-white shadow-md"
+                                        : "text-gray-600 hover:text-gray-900"
+                                }`}
+                            >
+                                <FileText size={18} />
+                                Request Stripe Invoice
+                            </button>
+                        </div>
+                    ) : (
+                        <div className="inline-flex items-center gap-2.5 bg-white px-5 py-3 rounded-2xl border border-gray-200 shadow-sm">
+                            <Plane size={18} className="text-primary" />
+                            <span className="font-bold text-sm text-gray-900">
+                                Tourist Visa (From Malaysia) — Pay Online via PayPal
+                            </span>
+                        </div>
+                    )}
 
                     {/* Currency Switcher */}
                     <div className="inline-flex items-center gap-2 bg-white px-3 py-1.5 rounded-2xl border border-gray-200 shadow-sm">
@@ -343,7 +378,7 @@ function PaymentMethodsContent() {
                                 <div className="flex items-center gap-2 mb-3">
                                     <Sparkles size={18} className="text-primary" />
                                     <h2 className="text-base font-bold text-gray-900">
-                                        Optional Applicant Details (Pre-fills your Stripe Receipt &amp; Official PDF Invoice)
+                                        Optional Applicant Details (Included on your Payment Reference)
                                     </h2>
                                 </div>
                                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -495,30 +530,32 @@ function PaymentMethodsContent() {
                                                 </div>
 
                                                 <div className="space-y-2">
-                                                    <button
-                                                        type="button"
-                                                        onClick={() => handlePayWithStripe(service.id)}
-                                                        disabled={loadingServiceKey !== null}
-                                                        className="w-full py-3 px-5 rounded-full bg-primary hover:bg-primary-hover text-white font-bold text-sm transition-all shadow-md hover:shadow-lg flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed"
-                                                    >
-                                                        {isStripeLoading ? (
-                                                            <>
-                                                                <Loader2 size={16} className="animate-spin" />
-                                                                Redirecting to Stripe...
-                                                            </>
-                                                        ) : (
-                                                            <>
-                                                                <CreditCard size={15} />
-                                                                Pay {formatStripeAmount(service.amounts[currency], currency)} (Stripe)
-                                                                <ArrowRight size={15} />
-                                                            </>
-                                                        )}
-                                                    </button>
+                                                    {STRIPE_ENABLED && (
+                                                        <button
+                                                            type="button"
+                                                            onClick={() => handlePayWithStripe(service.id)}
+                                                            disabled={loadingServiceKey !== null}
+                                                            className="w-full py-3 px-5 rounded-full bg-primary hover:bg-primary-hover text-white font-bold text-sm transition-all shadow-md hover:shadow-lg flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed"
+                                                        >
+                                                            {isStripeLoading ? (
+                                                                <>
+                                                                    <Loader2 size={16} className="animate-spin" />
+                                                                    Redirecting to Stripe...
+                                                                </>
+                                                            ) : (
+                                                                <>
+                                                                    <CreditCard size={15} />
+                                                                    Pay {formatStripeAmount(service.amounts[currency], currency)} (Stripe)
+                                                                    <ArrowRight size={15} />
+                                                                </>
+                                                            )}
+                                                        </button>
+                                                    )}
                                                     <button
                                                         type="button"
                                                         onClick={() => handlePayWithPayPal(service.id)}
                                                         disabled={loadingServiceKey !== null}
-                                                        className="w-full py-2.5 px-5 rounded-full bg-[#FFC439] hover:bg-[#f2b82e] text-[#003087] font-extrabold text-sm transition-all shadow-sm hover:shadow-md flex items-center justify-center gap-1.5 disabled:opacity-60 disabled:cursor-not-allowed"
+                                                        className={`w-full ${STRIPE_ENABLED ? "py-2.5" : "py-3"} px-5 rounded-full bg-[#FFC439] hover:bg-[#f2b82e] text-[#003087] font-extrabold text-sm transition-all shadow-sm hover:shadow-md flex items-center justify-center gap-1.5 disabled:opacity-60 disabled:cursor-not-allowed`}
                                                     >
                                                         {isPayPalLoading ? (
                                                             <>
@@ -527,7 +564,9 @@ function PaymentMethodsContent() {
                                                             </>
                                                         ) : (
                                                             <>
-                                                                <span>Pay with</span>
+                                                                <span>
+                                                                    Pay {formatStripeAmount(service.amounts[currency], currency)} with
+                                                                </span>
                                                                 <span className="italic font-black tracking-tight">
                                                                     <span className="text-[#003087]">Pay</span>
                                                                     <span className="text-[#0070BA]">Pal</span>
@@ -542,16 +581,18 @@ function PaymentMethodsContent() {
                                                         >
                                                             View visa requirements
                                                         </Link>
-                                                        <button
-                                                            type="button"
-                                                            onClick={() => {
-                                                                setInvoiceServiceId(service.id);
-                                                                setActiveTab("invoice");
-                                                            }}
-                                                            className="text-primary font-semibold hover:underline"
-                                                        >
-                                                            Get Invoice
-                                                        </button>
+                                                        {STRIPE_ENABLED && (
+                                                            <button
+                                                                type="button"
+                                                                onClick={() => {
+                                                                    setInvoiceServiceId(service.id);
+                                                                    setActiveTab("invoice");
+                                                                }}
+                                                                className="text-primary font-semibold hover:underline"
+                                                            >
+                                                                Get Invoice
+                                                            </button>
+                                                        )}
                                                     </div>
                                                 </div>
                                             </div>
