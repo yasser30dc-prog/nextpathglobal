@@ -13,10 +13,10 @@ export class PayPalApiError extends Error {
 }
 
 export function getPayPalBaseUrl(): string {
-    const env = (process.env.PAYPAL_ENV || "sandbox").toLowerCase().trim();
-    return env === "live" || env === "production"
-        ? "https://api-m.paypal.com"
-        : "https://api-m.sandbox.paypal.com";
+    const env = (process.env.PAYPAL_ENV || "live").toLowerCase().trim();
+    return env === "sandbox"
+        ? "https://api-m.sandbox.paypal.com"
+        : "https://api-m.paypal.com";
 }
 
 export function getPayPalCredentials(): { clientId: string; clientSecret: string } {

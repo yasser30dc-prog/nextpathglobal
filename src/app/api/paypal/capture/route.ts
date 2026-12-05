@@ -39,9 +39,9 @@ export async function GET(req: NextRequest) {
             try {
                 const resend = new Resend(process.env.RESEND_API_KEY);
                 const modeLabel =
-                    (process.env.PAYPAL_ENV || "sandbox").toLowerCase() === "live"
-                        ? "Live"
-                        : "Sandbox";
+                    (process.env.PAYPAL_ENV || "live").toLowerCase().trim() === "sandbox"
+                        ? "Sandbox"
+                        : "Live";
 
                 await resend.emails.send({
                     from: FROM_EMAIL,
