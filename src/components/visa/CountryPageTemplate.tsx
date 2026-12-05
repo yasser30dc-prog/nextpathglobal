@@ -234,7 +234,7 @@ const CountryPageTemplate: React.FC<CountryPageTemplateProps> = ({ country, back
                                         className="w-full bg-gray-900 hover:bg-gray-800 text-white font-bold py-3 px-6 rounded-lg transition-all shadow-lg hover:shadow-xl flex items-center justify-center gap-2"
                                     >
                                         <CreditCard size={18} />
-                                        Pay Visa Fee Online (Stripe)
+                                        Pay Visa Fee Online (Stripe / PayPal)
                                     </Link>
                                 )}
                                 <Link

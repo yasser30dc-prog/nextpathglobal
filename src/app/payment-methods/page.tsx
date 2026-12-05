@@ -55,7 +55,7 @@ function PaymentMethodsContent() {
     const [checkoutName, setCheckoutName] = useState("");
     const [checkoutEmail, setCheckoutEmail] = useState("");
     const [checkoutReference, setCheckoutReference] = useState("");
-    const [loadingServiceId, setLoadingServiceId] = useState<string | null>(null);
+    const [loadingServiceKey, setLoadingServiceKey] = useState<string | null>(null);
     const [checkoutError, setCheckoutError] = useState<string | null>(null);
 
     // Hosted Invoice request form state
@@ -97,9 +97,9 @@ function PaymentMethodsContent() {
         });
     }, [searchQuery, selectedRegion]);
 
-    const handlePayNow = async (serviceId: string) => {
+    const handlePayWithStripe = async (serviceId: string) => {
         setCheckoutError(null);
-        setLoadingServiceId(serviceId);
+        setLoadingServiceKey(`stripe:${serviceId}`);
 
         try {
             const response = await fetch("/api/stripe/checkout", {
@@ -128,7 +128,40 @@ function PaymentMethodsContent() {
             setCheckoutError(
                 err instanceof Error ? err.message : "Something went wrong. Please try again."
             );
-            setLoadingServiceId(null);
+            setLoadingServiceKey(null);
+        }
+    };
+
+    const handlePayWithPayPal = async (serviceId: string) => {
+        setCheckoutError(null);
+        setLoadingServiceKey(`paypal:${serviceId}`);
+
+        try {
+            const response = await fetch("/api/paypal/checkout", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    serviceId,
+                    currency,
+                    referenceNote: checkoutReference,
+                }),
+            });
+
+            const data = await response.json();
+            if (!response.ok) {
+                throw new Error(data.error || "Could not start PayPal Checkout.");
+            }
+
+            if (data.url) {
+                window.location.href = data.url;
+            } else {
+                throw new Error("PayPal approval URL was not returned.");
+            }
+        } catch (err) {
+            setCheckoutError(
+                err instanceof Error ? err.message : "Something went wrong with PayPal. Please try again."
+            );
+            setLoadingServiceKey(null);
         }
     };
 
@@ -193,13 +226,13 @@ function PaymentMethodsContent() {
                     <div className="text-center max-w-4xl mx-auto">
                         <span className="inline-flex items-center gap-2 py-1.5 px-4 rounded-full bg-white/15 text-white font-semibold text-sm mb-6 backdrop-blur-sm border border-white/20">
                             <Lock size={15} className="text-secondary" />
-                            <span>Secured by Stripe — Tourist Visa (From Malaysia) &amp; Invoicing</span>
+                            <span>Secured by Stripe &amp; PayPal — Tourist Visa &amp; Invoicing</span>
                         </span>
                         <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-4 text-white drop-shadow-lg leading-tight">
                             Online Payments &amp; <span className="text-secondary">Invoicing</span>
                         </h1>
                         <p className="text-white/85 max-w-2xl mx-auto text-lg drop-shadow-md">
-                            Pay your <strong>Tourist Visa (From Malaysia)</strong> fee or service charge securely in <strong>MYR</strong> or <strong>USD</strong> via Cards, FPX, and Wallets — or generate an official Stripe Hosted Invoice.
+                            Pay your <strong>Tourist Visa (From Malaysia)</strong> fee or service charge securely in <strong>MYR</strong> or <strong>USD</strong> via <strong>Stripe</strong> (Cards, FPX, Link) or <strong>PayPal</strong> — or generate an official Stripe Hosted Invoice.
                         </p>
                     </div>
                 </div>
@@ -212,13 +245,13 @@ function PaymentMethodsContent() {
                 <div className="max-w-6xl mx-auto bg-white rounded-2xl shadow-lg border border-gray-100 p-5 grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
                     <div className="flex flex-col items-center gap-1">
                         <ShieldCheck className="text-primary" size={24} />
-                        <span className="text-sm font-bold text-gray-900">Powered by Stripe</span>
+                        <span className="text-sm font-bold text-gray-900">Stripe &amp; PayPal</span>
                         <span className="text-xs text-gray-500">Encrypted 3D Secure</span>
                     </div>
                     <div className="flex flex-col items-center gap-1">
                         <CreditCard className="text-primary" size={24} />
                         <span className="text-sm font-bold text-gray-900">Flexible Methods</span>
-                        <span className="text-xs text-gray-500">Visa, Mastercard, FPX, Link</span>
+                        <span className="text-xs text-gray-500">Cards, FPX, Link &amp; PayPal</span>
                     </div>
                     <div className="flex flex-col items-center gap-1">
                         <Globe className="text-primary" size={24} />
@@ -418,7 +451,8 @@ function PaymentMethodsContent() {
                             ) : (
                                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
                                     {filteredServices.map((service) => {
-                                        const isLoading = loadingServiceId === service.id;
+                                        const isStripeLoading = loadingServiceKey === `stripe:${service.id}`;
+                                        const isPayPalLoading = loadingServiceKey === `paypal:${service.id}`;
                                         return (
                                             <div
                                                 key={service.id}
@@ -460,26 +494,48 @@ function PaymentMethodsContent() {
                                                     </div>
                                                 </div>
 
-                                                <div className="space-y-2.5">
+                                                <div className="space-y-2">
                                                     <button
                                                         type="button"
-                                                        onClick={() => handlePayNow(service.id)}
-                                                        disabled={loadingServiceId !== null}
+                                                        onClick={() => handlePayWithStripe(service.id)}
+                                                        disabled={loadingServiceKey !== null}
                                                         className="w-full py-3 px-5 rounded-full bg-primary hover:bg-primary-hover text-white font-bold text-sm transition-all shadow-md hover:shadow-lg flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed"
                                                     >
-                                                        {isLoading ? (
+                                                        {isStripeLoading ? (
                                                             <>
                                                                 <Loader2 size={16} className="animate-spin" />
                                                                 Redirecting to Stripe...
                                                             </>
                                                         ) : (
                                                             <>
-                                                                Pay {formatStripeAmount(service.amounts[currency], currency)}
-                                                                <ArrowRight size={16} />
+                                                                <CreditCard size={15} />
+                                                                Pay {formatStripeAmount(service.amounts[currency], currency)} (Stripe)
+                                                                <ArrowRight size={15} />
                                                             </>
                                                         )}
                                                     </button>
-                                                    <div className="flex items-center justify-between text-xs px-1">
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => handlePayWithPayPal(service.id)}
+                                                        disabled={loadingServiceKey !== null}
+                                                        className="w-full py-2.5 px-5 rounded-full bg-[#FFC439] hover:bg-[#f2b82e] text-[#003087] font-extrabold text-sm transition-all shadow-sm hover:shadow-md flex items-center justify-center gap-1.5 disabled:opacity-60 disabled:cursor-not-allowed"
+                                                    >
+                                                        {isPayPalLoading ? (
+                                                            <>
+                                                                <Loader2 size={15} className="animate-spin" />
+                                                                Redirecting to PayPal...
+                                                            </>
+                                                        ) : (
+                                                            <>
+                                                                <span>Pay with</span>
+                                                                <span className="italic font-black tracking-tight">
+                                                                    <span className="text-[#003087]">Pay</span>
+                                                                    <span className="text-[#0070BA]">Pal</span>
+                                                                </span>
+                                                            </>
+                                                        )}
+                                                    </button>
+                                                    <div className="flex items-center justify-between text-xs px-1 pt-1">
                                                         <Link
                                                             href={`/services/tourist-visa/from-malaysia/${service.countrySlug}`}
                                                             className="text-gray-500 hover:text-primary font-medium hover:underline"

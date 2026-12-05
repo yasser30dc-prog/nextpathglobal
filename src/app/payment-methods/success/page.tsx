@@ -15,6 +15,7 @@ import {
 
 interface PaymentSummary {
     id: string;
+    provider?: "stripe" | "paypal";
     status: string | null;
     paymentStatus: string;
     amountTotal: number | null;
@@ -40,16 +41,25 @@ function formatTotal(amount: number | null, currency: string | null): string {
 
 function PaymentSuccessContent() {
     const searchParams = useSearchParams();
+    const provider = searchParams.get("provider");
     const sessionId = searchParams.get("session_id");
+    const orderId = searchParams.get("order_id");
+    const isPayPal = provider === "paypal" && Boolean(orderId);
     const [summary, setSummary] = useState<PaymentSummary | null>(null);
-    const [loading, setLoading] = useState(Boolean(sessionId));
+    const [loading, setLoading] = useState(Boolean(sessionId || isPayPal));
     const [error, setError] = useState<string | null>(null);
 
     useEffect(() => {
-        if (!sessionId) return;
+        const endpoint = isPayPal && orderId
+            ? `/api/paypal/checkout?order_id=${encodeURIComponent(orderId)}`
+            : sessionId
+                ? `/api/stripe/checkout?session_id=${encodeURIComponent(sessionId)}`
+                : null;
+
+        if (!endpoint) return;
 
         let active = true;
-        fetch(`/api/stripe/checkout?session_id=${encodeURIComponent(sessionId)}`)
+        fetch(endpoint)
             .then(async (res) => {
                 const data = await res.json();
                 if (!res.ok) throw new Error(data.error || "Unable to verify payment receipt.");
@@ -67,7 +77,7 @@ function PaymentSuccessContent() {
         return () => {
             active = false;
         };
-    }, [sessionId]);
+    }, [sessionId, isPayPal, orderId]);
 
     return (
         <div className="min-h-screen bg-slate-50 pt-36 pb-24 px-6">
@@ -75,7 +85,9 @@ function PaymentSuccessContent() {
                 {loading ? (
                     <div className="py-12 flex flex-col items-center gap-4">
                         <Loader2 size={42} className="text-primary animate-spin" />
-                        <p className="text-gray-600 font-medium">Confirming your Stripe payment...</p>
+                        <p className="text-gray-600 font-medium">
+                            Confirming your {isPayPal ? "PayPal" : "Stripe"} payment...
+                        </p>
                     </div>
                 ) : error ? (
                     <div className="space-y-5">
@@ -108,7 +120,7 @@ function PaymentSuccessContent() {
                                 Thank You{summary?.customerName ? `, ${summary.customerName}` : ""}!
                             </h1>
                             <p className="text-gray-600 mt-2">
-                                Your payment to <strong>NextPath Global Sdn Bhd</strong> has been processed securely via Stripe.
+                                Your payment to <strong>NextPath Global Sdn Bhd</strong> has been processed securely via {summary?.provider === "paypal" || isPayPal ? "PayPal" : "Stripe"}.
                             </p>
                         </div>
 
@@ -126,7 +138,9 @@ function PaymentSuccessContent() {
                                 </div>
                                 {summary.invoiceNumber && (
                                     <div className="flex justify-between gap-4 border-b border-gray-200 pb-2.5">
-                                        <span className="text-gray-500">Invoice Number</span>
+                                        <span className="text-gray-500">
+                                            {summary.provider === "paypal" || isPayPal ? "PayPal Transaction ID" : "Invoice Number"}
+                                        </span>
                                         <span className="font-semibold text-gray-900">{summary.invoiceNumber}</span>
                                     </div>
                                 )}

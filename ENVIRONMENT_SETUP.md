@@ -76,3 +76,25 @@ NEXT_PUBLIC_SITE_URL=https://nextpathglobal.my
 3. Copy the signing secret (`whsec_...`) into `STRIPE_WEBHOOK_SECRET` in Vercel and `.env.local`.
 4. (Recommended) In **Stripe Dashboard → Settings → Branding**, upload the NextPath Global logo and brand color so all Checkout pages and Hosted Invoices reflect your branding.
 5. (Recommended) In **Stripe Dashboard → Settings → Payments → Payment methods**, ensure **Link**, **Cards**, **FPX**, **GrabPay**, **Apple Pay**, and **Google Pay** are enabled, and enable **Adaptive Pricing** under **Currencies** for international clients.
+
+---
+
+## PayPal Checkout (Orders v2) Configuration
+
+Add the following variables to `.env.local` and **Vercel → Project Settings → Environment Variables**:
+
+```bash
+# PayPal REST API Credentials from https://developer.paypal.com/dashboard/applications
+PAYPAL_CLIENT_ID=your_paypal_client_id_here
+PAYPAL_CLIENT_SECRET=your_paypal_client_secret_here
+
+# Set to "sandbox" for testing or "live" for real production payments
+PAYPAL_ENV=sandbox
+```
+
+### PayPal Setup Steps
+1. Open [https://developer.paypal.com/dashboard/applications](https://developer.paypal.com/dashboard/applications) and sign in with your PayPal Business account.
+2. Under **Sandbox** (for testing) or **Live** (for production), click **Create App** → name it `NextPath Global Website` → select **Merchant**.
+3. Copy the **Client ID** into `PAYPAL_CLIENT_ID` and the **Secret** into `PAYPAL_CLIENT_SECRET` in Vercel (mark Secret as Sensitive) and `.env.local`.
+4. Set `PAYPAL_ENV=sandbox` while testing, and switch to `PAYPAL_ENV=live` with your Live Client ID & Secret when ready for real payments.
+5. Note on currency: PayPal supports `MYR` for Malaysia-registered PayPal accounts; international buyers with non-Malaysian PayPal accounts should switch the portal currency toggle to **USD ($)**.
