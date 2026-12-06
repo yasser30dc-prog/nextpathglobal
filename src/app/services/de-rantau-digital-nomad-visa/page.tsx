@@ -22,10 +22,28 @@ import {
     Clock,
     HelpCircle,
     Download,
-    Rocket
+    Rocket,
+    CreditCard,
+    Lock,
+    Loader2,
+    AlertCircle,
+    Plus,
+    Minus
 } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
+import {
+    DE_RANTAU_SERVICE_ID,
+    DE_RANTAU_MAIN_MDEC_FEE_MYR,
+    DE_RANTAU_DEPENDENT_MDEC_FEE_MYR,
+    DE_RANTAU_SERVICE_CHARGE_MYR,
+    DE_RANTAU_MAX_DEPENDENTS,
+    calculateDeRantauPricing,
+} from "@/lib/de-rantau-pricing";
+import {
+    SupportedCurrency,
+    formatStripeAmount,
+} from "@/lib/stripe-catalog";
 
 const containerVariants = {
     hidden: { opacity: 0 },
@@ -50,7 +68,53 @@ const itemVariants = {
 
 export default function DeRantauDigitalNomadVisa() {
     const [activeTab, setActiveTab] = useState<"freelancer" | "remoteWorker">("freelancer");
+    const [currency, setCurrency] = useState<SupportedCurrency>("myr");
+    const [dependents, setDependents] = useState<number>(0);
+    const [applicantName, setApplicantName] = useState("");
+    const [applicantReference, setApplicantReference] = useState("");
+    const [isPaying, setIsPaying] = useState(false);
+    const [payError, setPayError] = useState<string | null>(null);
     const ref = useRef(null);
+
+    const pricing = calculateDeRantauPricing(dependents, currency);
+
+    const handlePayWithPayPal = async () => {
+        setPayError(null);
+        setIsPaying(true);
+
+        try {
+            const response = await fetch("/api/paypal/checkout", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    serviceId: DE_RANTAU_SERVICE_ID,
+                    currency,
+                    dependents,
+                    applicantCategory: activeTab,
+                    customerName: applicantName,
+                    referenceNote: applicantReference,
+                }),
+            });
+
+            const data = await response.json();
+            if (!response.ok) {
+                throw new Error(data.error || "Could not start PayPal Checkout.");
+            }
+
+            if (data.url) {
+                window.location.href = data.url;
+            } else {
+                throw new Error("PayPal approval URL was not returned.");
+            }
+        } catch (err) {
+            setPayError(
+                err instanceof Error
+                    ? err.message
+                    : "Something went wrong with PayPal. Please try again."
+            );
+            setIsPaying(false);
+        }
+    };
 
     const { scrollYProgress } = useScroll({
         target: ref,
@@ -114,7 +178,14 @@ export default function DeRantauDigitalNomadVisa() {
                             Live, travel, and work remotely in Malaysia for up to 4 years under MDEC&apos;s Enhanced DE Rantau Nomad Pass Framework (effective December 1, 2026) for digital and non-digital professionals worldwide.
                         </p>
 
-                        <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                        <div className="flex flex-col sm:flex-row flex-wrap gap-4 justify-center items-center">
+                            <a
+                                href="#pay-online"
+                                className="w-full sm:w-auto bg-[#FFC439] hover:bg-[#f2b82e] text-[#003087] font-extrabold py-4 px-8 rounded-full transition-all shadow-xl hover:-translate-y-1 flex items-center justify-center gap-2 text-lg"
+                            >
+                                <CreditCard size={20} />
+                                <span>Pay &amp; Apply Online (RM {(DE_RANTAU_MAIN_MDEC_FEE_MYR + DE_RANTAU_SERVICE_CHARGE_MYR).toLocaleString("en-MY")})</span>
+                            </a>
                             <a
                                 href="https://wa.me/601116695249"
                                 target="_blank"
@@ -411,9 +482,16 @@ export default function DeRantauDigitalNomadVisa() {
                                         <td className="py-6 px-6 border-r border-gray-200" colSpan={2}>
                                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-gray-700">
                                                 <div className="p-4 rounded-xl bg-gray-50 border border-gray-200">
-                                                    <span className="font-bold text-gray-900 block mb-1">MDEC Processing Fees (incl. 8% SST):</span>
-                                                    <p>Main Applicant: <strong>RM 1,080 (~32,400 BDT)</strong> (RM 1,000 + SST)</p>
-                                                    <p>Each Dependent: <strong>RM 540 (~16,200 BDT)</strong> (RM 500 + SST)</p>
+                                                    <span className="font-bold text-gray-900 block mb-1">Official MDEC Fees &amp; Service Charge:</span>
+                                                    <p>Main Applicant MDEC Fee: <strong>RM 1,080 (~32,400 BDT)</strong> (RM 1,000 + 8% SST)</p>
+                                                    <p>Each Dependent MDEC Fee: <strong>RM 540 (~16,200 BDT)</strong> (RM 500 + 8% SST)</p>
+                                                    <p className="mt-1">NextPath Global Service Charge: <strong>RM 500</strong></p>
+                                                    <a
+                                                        href="#pay-online"
+                                                        className="inline-flex items-center gap-1 text-primary font-bold text-xs mt-2 hover:underline"
+                                                    >
+                                                        Calculate total &amp; pay online with PayPal <ArrowRight size={13} />
+                                                    </a>
                                                 </div>
                                                 <div className="p-4 rounded-xl bg-gray-50 border border-gray-200">
                                                     <span className="font-bold text-gray-900 block mb-1">Eligible Dependents &amp; Validity:</span>
@@ -548,6 +626,331 @@ export default function DeRantauDigitalNomadVisa() {
                                     </li>
                                 ))}
                             </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            {/* Ready-to-Pay DE Rantau PayPal Checkout Section */}
+            <section id="pay-online" className="py-20 bg-slate-50 border-y border-gray-200 scroll-mt-24">
+                <div className="container mx-auto px-6">
+                    <div className="text-center max-w-3xl mx-auto mb-12">
+                        <span className="inline-flex items-center gap-2 py-1.5 px-4 rounded-full bg-blue-50 text-primary font-bold text-xs uppercase tracking-wider mb-3 border border-blue-100">
+                            <Lock size={14} />
+                            Ready-to-Pay Online Checkout
+                        </span>
+                        <h2 className="text-3xl md:text-5xl font-extrabold text-gray-900 mb-4">
+                            Pay Your DE Rantau Fees Online via PayPal
+                        </h2>
+                        <p className="text-gray-600 text-base md:text-lg">
+                            Transparent all-in upfront pricing covering official MDEC processing fees (incl. 8% SST) and NextPath Global&apos;s RM {DE_RANTAU_SERVICE_CHARGE_MYR.toLocaleString("en-MY")} end-to-end service charge. Pay securely worldwide in <strong>MYR</strong> or <strong>USD</strong>.
+                        </p>
+                    </div>
+
+                    <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                        {/* Left Column: Application Options & Details */}
+                        <div className="lg:col-span-7 bg-white rounded-3xl border border-gray-200 shadow-sm p-6 md:p-8 space-y-6">
+                            {/* Currency Switcher */}
+                            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b border-gray-100">
+                                <div>
+                                    <h3 className="text-lg font-extrabold text-gray-900">
+                                        1. Choose Payment Currency
+                                    </h3>
+                                    <p className="text-xs text-gray-500">
+                                        Pay in Malaysian Ringgit (MYR) or US Dollars (USD) via PayPal
+                                    </p>
+                                </div>
+                                <div className="inline-flex items-center gap-1.5 bg-gray-100 p-1 rounded-xl border border-gray-200 self-start sm:self-auto">
+                                    <button
+                                        type="button"
+                                        onClick={() => setCurrency("myr")}
+                                        className={`px-4 py-2 rounded-lg text-sm font-bold transition-all ${
+                                            currency === "myr"
+                                                ? "bg-primary text-white shadow-sm"
+                                                : "text-gray-600 hover:text-gray-900"
+                                        }`}
+                                    >
+                                        MYR (RM)
+                                    </button>
+                                    <button
+                                        type="button"
+                                        onClick={() => setCurrency("usd")}
+                                        className={`px-4 py-2 rounded-lg text-sm font-bold transition-all ${
+                                            currency === "usd"
+                                                ? "bg-primary text-white shadow-sm"
+                                                : "text-gray-600 hover:text-gray-900"
+                                        }`}
+                                    >
+                                        USD ($)
+                                    </button>
+                                </div>
+                            </div>
+
+                            {/* Applicant Category */}
+                            <div className="pb-5 border-b border-gray-100">
+                                <h3 className="text-lg font-extrabold text-gray-900 mb-3">
+                                    2. Applicant Category
+                                </h3>
+                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    <button
+                                        type="button"
+                                        onClick={() => setActiveTab("freelancer")}
+                                        className={`p-3.5 rounded-2xl border-2 text-left transition-all ${
+                                            activeTab === "freelancer"
+                                                ? "border-primary bg-blue-50/70"
+                                                : "border-gray-200 hover:border-gray-300 bg-white"
+                                        }`}
+                                    >
+                                        <div className="font-bold text-sm text-gray-900">
+                                            Digital Freelancer / Contractor
+                                        </div>
+                                        <div className="text-xs text-gray-500 mt-0.5">
+                                            Project-based remote work
+                                        </div>
+                                    </button>
+                                    <button
+                                        type="button"
+                                        onClick={() => setActiveTab("remoteWorker")}
+                                        className={`p-3.5 rounded-2xl border-2 text-left transition-all ${
+                                            activeTab === "remoteWorker"
+                                                ? "border-primary bg-blue-50/70"
+                                                : "border-gray-200 hover:border-gray-300 bg-white"
+                                        }`}
+                                    >
+                                        <div className="font-bold text-sm text-gray-900">
+                                            Remote Worker
+                                        </div>
+                                        <div className="text-xs text-gray-500 mt-0.5">
+                                            Foreign company employee
+                                        </div>
+                                    </button>
+                                </div>
+                            </div>
+
+                            {/* Dependents Selector */}
+                            <div className="pb-5 border-b border-gray-100">
+                                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                                    <div>
+                                        <h3 className="text-lg font-extrabold text-gray-900">
+                                            3. Accompanying Dependents
+                                        </h3>
+                                        <p className="text-xs text-gray-500 mt-0.5">
+                                            Spouse, children under 18, or biological parents (+RM {DE_RANTAU_DEPENDENT_MDEC_FEE_MYR} MDEC fee each, incl. 8% SST)
+                                        </p>
+                                    </div>
+                                    <div className="inline-flex items-center gap-3 bg-gray-50 border border-gray-200 rounded-xl px-2 py-1.5 self-start sm:self-auto">
+                                        <button
+                                            type="button"
+                                            aria-label="Decrease dependents"
+                                            onClick={() => setDependents((prev) => Math.max(0, prev - 1))}
+                                            disabled={dependents === 0}
+                                            className="w-9 h-9 rounded-lg bg-white border border-gray-200 flex items-center justify-center text-gray-700 hover:border-primary hover:text-primary disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+                                        >
+                                            <Minus size={16} />
+                                        </button>
+                                        <span className="w-8 text-center font-extrabold text-lg text-gray-900">
+                                            {dependents}
+                                        </span>
+                                        <button
+                                            type="button"
+                                            aria-label="Increase dependents"
+                                            onClick={() =>
+                                                setDependents((prev) =>
+                                                    Math.min(DE_RANTAU_MAX_DEPENDENTS, prev + 1)
+                                                )
+                                            }
+                                            disabled={dependents >= DE_RANTAU_MAX_DEPENDENTS}
+                                            className="w-9 h-9 rounded-lg bg-white border border-gray-200 flex items-center justify-center text-gray-700 hover:border-primary hover:text-primary disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+                                        >
+                                            <Plus size={16} />
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            {/* Optional Applicant Reference Info */}
+                            <div className="pb-5 border-b border-gray-100">
+                                <h3 className="text-lg font-extrabold text-gray-900 mb-1">
+                                    4. Applicant Reference (Optional)
+                                </h3>
+                                <p className="text-xs text-gray-500 mb-3">
+                                    Included on your PayPal order reference and NextPath Global confirmation email
+                                </p>
+                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    <input
+                                        type="text"
+                                        value={applicantName}
+                                        onChange={(e) => setApplicantName(e.target.value)}
+                                        placeholder="Applicant Full Name"
+                                        className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-sm text-gray-900 focus:border-primary focus:outline-none"
+                                    />
+                                    <input
+                                        type="text"
+                                        value={applicantReference}
+                                        onChange={(e) => setApplicantReference(e.target.value)}
+                                        placeholder="Passport No. / WhatsApp / Move Date"
+                                        className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-sm text-gray-900 focus:border-primary focus:outline-none"
+                                    />
+                                </div>
+                            </div>
+
+                            {/* What NextPath Global's RM 500 Service Charge Covers */}
+                            <div className="rounded-2xl bg-blue-50/70 border border-blue-100 p-5">
+                                <h4 className="font-bold text-sm text-primary mb-3 flex items-center gap-2">
+                                    <ShieldCheck size={17} />
+                                    What&apos;s Included in NextPath Global&apos;s RM {DE_RANTAU_SERVICE_CHARGE_MYR} Service Charge
+                                </h4>
+                                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs text-gray-700">
+                                    <li className="flex items-start gap-2">
+                                        <CheckCircle2 size={15} className="text-primary shrink-0 mt-0.5" />
+                                        <span>Eligibility &amp; income threshold pre-screening</span>
+                                    </li>
+                                    <li className="flex items-start gap-2">
+                                        <CheckCircle2 size={15} className="text-primary shrink-0 mt-0.5" />
+                                        <span>Document verification &amp; LHDN tax slip guidance</span>
+                                    </li>
+                                    <li className="flex items-start gap-2">
+                                        <CheckCircle2 size={15} className="text-primary shrink-0 mt-0.5" />
+                                        <span>End-to-end MDEC portal filing &amp; tracking</span>
+                                    </li>
+                                    <li className="flex items-start gap-2">
+                                        <CheckCircle2 size={15} className="text-primary shrink-0 mt-0.5" />
+                                        <span>Dedicated KL &amp; Dhaka WhatsApp advisor support</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        {/* Right Column: Live Cost Breakdown & PayPal Checkout */}
+                        <div className="lg:col-span-5 bg-white rounded-3xl border-2 border-primary/20 shadow-xl p-6 md:p-8 lg:sticky lg:top-28">
+                            <div className="flex items-center justify-between gap-2 mb-5">
+                                <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-primary bg-blue-50 px-3 py-1 rounded-full">
+                                    <Sparkles size={13} />
+                                    Fee Summary
+                                </span>
+                                <span className="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">
+                                    PayPal Live
+                                </span>
+                            </div>
+
+                            <h3 className="text-xl font-extrabold text-gray-900 mb-1">
+                                DE Rantau Nomad Pass
+                            </h3>
+                            <p className="text-xs text-gray-500 mb-6">
+                                {activeTab === "freelancer"
+                                    ? "Digital Freelancer / Independent Contractor"
+                                    : "Remote Worker"}{" "}
+                                • {dependents === 0 ? "Main Applicant Only" : `Main Applicant + ${dependents} Dependent${dependents > 1 ? "s" : ""}`}
+                            </p>
+
+                            {/* Itemized Fees */}
+                            <div className="space-y-3.5 text-sm border-y border-gray-100 py-5 mb-5">
+                                <div className="flex items-start justify-between gap-3">
+                                    <div>
+                                        <div className="font-semibold text-gray-900">
+                                            Official MDEC Processing Fee (Main)
+                                        </div>
+                                        <div className="text-xs text-gray-500">
+                                            RM 1,000 + 8% SST
+                                        </div>
+                                    </div>
+                                    <div className="font-bold text-gray-900 shrink-0">
+                                        RM {DE_RANTAU_MAIN_MDEC_FEE_MYR.toLocaleString("en-MY")}
+                                    </div>
+                                </div>
+
+                                {dependents > 0 && (
+                                    <div className="flex items-start justify-between gap-3">
+                                        <div>
+                                            <div className="font-semibold text-gray-900">
+                                                Official MDEC Dependent Fee ({dependents} &times; RM {DE_RANTAU_DEPENDENT_MDEC_FEE_MYR})
+                                            </div>
+                                            <div className="text-xs text-gray-500">
+                                                RM 500 + 8% SST per dependent
+                                            </div>
+                                        </div>
+                                        <div className="font-bold text-gray-900 shrink-0">
+                                            RM {pricing.dependentsMdecFeeMyr.toLocaleString("en-MY")}
+                                        </div>
+                                    </div>
+                                )}
+
+                                <div className="flex items-start justify-between gap-3">
+                                    <div>
+                                        <div className="font-semibold text-gray-900">
+                                            NextPath Global Service Charge
+                                        </div>
+                                        <div className="text-xs text-gray-500">
+                                            Full preparation, filing &amp; advisor support
+                                        </div>
+                                    </div>
+                                    <div className="font-bold text-gray-900 shrink-0">
+                                        RM {DE_RANTAU_SERVICE_CHARGE_MYR.toLocaleString("en-MY")}
+                                    </div>
+                                </div>
+                            </div>
+
+                            {/* Total Due Now */}
+                            <div className="flex items-baseline justify-between gap-3 mb-6">
+                                <div>
+                                    <div className="text-sm font-bold text-gray-900">Total Payable Now</div>
+                                    <div className="text-xs text-gray-500">
+                                        {currency === "myr"
+                                            ? `Approx. USD ${pricing.totalUsd.toLocaleString("en-US")}`
+                                            : `Equivalent to RM ${pricing.totalMyr.toLocaleString("en-MY")}`}
+                                    </div>
+                                </div>
+                                <div className="text-3xl font-black text-primary">
+                                    {formatStripeAmount(pricing.amountInMinorUnits, currency)}
+                                </div>
+                            </div>
+
+                            {payError && (
+                                <div className="mb-4 p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 flex items-start gap-2.5 text-xs">
+                                    <AlertCircle size={16} className="shrink-0 mt-0.5" />
+                                    <span>{payError}</span>
+                                </div>
+                            )}
+
+                            {/* Official PayPal Checkout Button */}
+                            <button
+                                type="button"
+                                onClick={handlePayWithPayPal}
+                                disabled={isPaying}
+                                className="w-full py-4 px-6 rounded-full bg-[#FFC439] hover:bg-[#f2b82e] text-[#003087] font-extrabold text-base transition-all shadow-md hover:shadow-lg flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed"
+                            >
+                                {isPaying ? (
+                                    <>
+                                        <Loader2 size={18} className="animate-spin" />
+                                        Redirecting to PayPal...
+                                    </>
+                                ) : (
+                                    <>
+                                        <span>
+                                            Pay {formatStripeAmount(pricing.amountInMinorUnits, currency)} with
+                                        </span>
+                                        <span className="italic font-black tracking-tight text-lg">
+                                            <span className="text-[#003087]">Pay</span>
+                                            <span className="text-[#0070BA]">Pal</span>
+                                        </span>
+                                    </>
+                                )}
+                            </button>
+
+                            <div className="mt-4 flex items-center justify-center gap-4 text-[11px] text-gray-500 font-medium">
+                                <span className="inline-flex items-center gap-1">
+                                    <Lock size={12} className="text-primary" />
+                                    PayPal Protected
+                                </span>
+                                <span>•</span>
+                                <span>PayPal Balance &amp; Cards</span>
+                                <span>•</span>
+                                <span>Instant Receipt</span>
+                            </div>
+
+                            <p className="mt-5 pt-4 border-t border-gray-100 text-[11px] text-gray-500 leading-relaxed">
+                                <strong>Important Note:</strong> Official MDEC processing fees (RM 1,080 main / RM 540 per dependent, incl. 8% SST) are non-refundable once submitted. Separate Malaysian Immigration Department (JIM) pass endorsement fees (typically RM 90 per 3 months / RM 360 per 12-month pass) and any applicable visa or personal bond fees are payable directly upon approval.
+                            </p>
                         </div>
                     </div>
                 </div>

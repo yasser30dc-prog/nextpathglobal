@@ -20,6 +20,7 @@ import {
     Search,
     Clock,
     Plane,
+    Laptop,
 } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
@@ -30,6 +31,12 @@ import {
     SupportedCurrency,
     formatStripeAmount,
 } from "@/lib/stripe-catalog";
+import {
+    DE_RANTAU_MAIN_MDEC_FEE_MYR,
+    DE_RANTAU_DEPENDENT_MDEC_FEE_MYR,
+    DE_RANTAU_SERVICE_CHARGE_MYR,
+    calculateDeRantauPricing,
+} from "@/lib/de-rantau-pricing";
 
 const STRIPE_ENABLED = false;
 
@@ -373,6 +380,35 @@ function PaymentMethodsContent() {
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.35 }}
                         >
+                            {/* Featured DE Rantau Digital Nomad Visa Banner */}
+                            <div className="bg-gradient-to-r from-primary via-blue-900 to-indigo-950 rounded-3xl p-6 md:p-7 mb-6 text-white shadow-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
+                                <div className="space-y-1.5">
+                                    <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider bg-white/15 text-secondary px-3 py-1 rounded-full">
+                                        <Laptop size={13} />
+                                        Malaysia Digital Nomad Pass
+                                    </div>
+                                    <h2 className="text-xl md:text-2xl font-extrabold text-white">
+                                        DE Rantau Digital Nomad Visa —{" "}
+                                        <span className="text-secondary">
+                                            {formatStripeAmount(
+                                                calculateDeRantauPricing(0, currency).amountInMinorUnits,
+                                                currency
+                                            )}
+                                        </span>
+                                    </h2>
+                                    <p className="text-xs md:text-sm text-blue-100 max-w-2xl">
+                                        Includes Official MDEC Processing Fee (RM {DE_RANTAU_MAIN_MDEC_FEE_MYR.toLocaleString("en-MY")} incl. 8% SST) + NextPath Global Service Charge (RM {DE_RANTAU_SERVICE_CHARGE_MYR}). Add dependents (+RM {DE_RANTAU_DEPENDENT_MDEC_FEE_MYR} each) and pay via PayPal directly on the DE Rantau page.
+                                    </p>
+                                </div>
+                                <Link
+                                    href="/services/de-rantau-digital-nomad-visa#pay-online"
+                                    className="shrink-0 w-full md:w-auto py-3 px-6 rounded-full bg-[#FFC439] hover:bg-[#f2b82e] text-[#003087] font-extrabold text-sm transition-all shadow-md hover:shadow-lg flex items-center justify-center gap-2"
+                                >
+                                    <span>Configure &amp; Pay with PayPal</span>
+                                    <ArrowRight size={16} />
+                                </Link>
+                            </div>
+
                             {/* Optional Client Details Bar */}
                             <div className="bg-white rounded-2xl border border-gray-200 p-6 mb-6 shadow-sm">
                                 <div className="flex items-center gap-2 mb-3">

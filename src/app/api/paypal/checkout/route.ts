@@ -1,5 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getServiceById, isSupportedCurrency } from "@/lib/stripe-catalog";
+import {
+    DE_RANTAU_SERVICE_ID,
+    calculateDeRantauPricing,
+} from "@/lib/de-rantau-pricing";
 import { createPayPalOrder, getPayPalOrder, PayPalApiError } from "@/lib/paypal";
 
 function getSiteUrl(req: NextRequest): string {
@@ -16,14 +20,13 @@ export async function POST(req: NextRequest) {
         const serviceId = typeof body.serviceId === "string" ? body.serviceId.trim() : "";
         const rawCurrency = typeof body.currency === "string" ? body.currency.toLowerCase().trim() : "usd";
         const referenceNote = typeof body.referenceNote === "string" ? body.referenceNote.trim().slice(0, 100) : "";
-
-        const service = getServiceById(serviceId);
-        if (!service) {
-            return NextResponse.json(
-                { error: "Please select a valid Tourist Visa service." },
-                { status: 400 }
-            );
-        }
+        const customerName = typeof body.customerName === "string" ? body.customerName.trim().slice(0, 60) : "";
+        const applicantCategory =
+            body.applicantCategory === "remoteWorker"
+                ? "Remote Worker"
+                : body.applicantCategory === "freelancer"
+                    ? "Freelancer"
+                    : "";
 
         if (!isSupportedCurrency(rawCurrency)) {
             return NextResponse.json(
@@ -33,6 +36,41 @@ export async function POST(req: NextRequest) {
         }
 
         const siteUrl = getSiteUrl(req);
+
+        if (serviceId === DE_RANTAU_SERVICE_ID) {
+            const pricing = calculateDeRantauPricing(body.dependents, rawCurrency);
+            const refParts = [
+                applicantCategory,
+                customerName,
+                referenceNote,
+            ].filter(Boolean);
+            const combinedRef = refParts.join(" | ").slice(0, 100);
+
+            const { orderId, approveUrl } = await createPayPalOrder({
+                amountInMinorUnits: pricing.amountInMinorUnits,
+                currency: rawCurrency,
+                serviceId: DE_RANTAU_SERVICE_ID,
+                serviceName: pricing.serviceName,
+                description: pricing.shortDescription,
+                referenceNote: combinedRef || undefined,
+                returnUrl: `${siteUrl}/api/paypal/capture`,
+                cancelUrl: `${siteUrl}/payment-methods/cancel`,
+            });
+
+            return NextResponse.json({
+                url: approveUrl,
+                orderId,
+            });
+        }
+
+        const service = getServiceById(serviceId);
+        if (!service) {
+            return NextResponse.json(
+                { error: "Please select a valid visa service." },
+                { status: 400 }
+            );
+        }
+
         const { orderId, approveUrl } = await createPayPalOrder({
             amountInMinorUnits: service.amounts[rawCurrency],
             currency: rawCurrency,

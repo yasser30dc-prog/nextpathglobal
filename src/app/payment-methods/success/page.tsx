@@ -96,7 +96,7 @@ function PaymentSuccessContent() {
                         </div>
                         <h1 className="text-3xl font-extrabold text-gray-900">Payment Received</h1>
                         <p className="text-gray-600">
-                            We couldn&apos;t load the live receipt preview ({error}), but if Stripe confirmed your payment, your receipt has been emailed to you.
+                            We couldn&apos;t load the live receipt preview ({error}), but if {isPayPal ? "PayPal" : "Stripe"} confirmed your payment, your receipt has been emailed to you.
                         </p>
                         <Link
                             href="/payment-methods"
@@ -183,7 +183,13 @@ function PaymentSuccessContent() {
                                 </a>
                             )}
                             <a
-                                href="https://wa.me/601116695249?text=Hello%20NextPath%20Global!%20I%20just%20completed%20my%20online%20payment%20via%20Stripe."
+                                href={`https://wa.me/601116695249?text=${encodeURIComponent(
+                                    `Hello NextPath Global! I just completed my online payment via ${
+                                        summary?.provider === "paypal" || isPayPal ? "PayPal" : "Stripe"
+                                    }${summary?.serviceName ? ` for ${summary.serviceName}` : ""}${
+                                        summary?.invoiceNumber ? ` (Ref: ${summary.invoiceNumber})` : ""
+                                    }.`
+                                )}`}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold px-6 py-3 rounded-full text-sm shadow-sm transition-all"

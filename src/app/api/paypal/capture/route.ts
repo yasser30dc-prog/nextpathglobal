@@ -33,6 +33,8 @@ export async function GET(req: NextRequest) {
                 .filter(Boolean)
                 .join(" ") || "Valued Client";
         const transactionId = capture?.id || captured.id;
+        const customParts = (unit?.custom_id || "").split("|");
+        const referenceNote = customParts.length > 1 ? customParts.slice(1).join(" | ") : "";
 
         // Send Resend confirmation emails (non-blocking)
         if (process.env.RESEND_API_KEY) {
@@ -55,6 +57,7 @@ export async function GET(req: NextRequest) {
                         <p><strong>Client Name:</strong> ${payerName}</p>
                         <p><strong>Client Email:</strong> ${payerEmail || "Not provided"}</p>
                         <p><strong>Service:</strong> ${serviceName}</p>
+                        ${referenceNote ? `<p><strong>Applicant Reference:</strong> ${referenceNote}</p>` : ""}
                         <p><strong>Amount Paid:</strong> ${formattedAmount}</p>
                     `,
                 });

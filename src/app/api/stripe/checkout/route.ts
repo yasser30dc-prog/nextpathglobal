@@ -4,6 +4,10 @@ import {
     isSupportedCurrency,
 } from "@/lib/stripe-catalog";
 import {
+    DE_RANTAU_SERVICE_ID,
+    calculateDeRantauPricing,
+} from "@/lib/de-rantau-pricing";
+import {
     StripeApiError,
     StripeCheckoutSessionResponse,
     stripeRequest,
@@ -26,14 +30,6 @@ export async function POST(req: NextRequest) {
         const customerName = typeof body.customerName === "string" ? body.customerName.trim() : "";
         const referenceNote = typeof body.referenceNote === "string" ? body.referenceNote.trim().slice(0, 200) : "";
 
-        const service = getServiceById(serviceId);
-        if (!service) {
-            return NextResponse.json(
-                { error: "Please select a valid Tourist Visa service." },
-                { status: 400 }
-            );
-        }
-
         if (!isSupportedCurrency(rawCurrency)) {
             return NextResponse.json(
                 { error: "Unsupported currency. Please choose MYR or USD." },
@@ -48,26 +44,51 @@ export async function POST(req: NextRequest) {
             );
         }
 
+        const isDeRantau = serviceId === DE_RANTAU_SERVICE_ID;
+        const deRantauPricing = isDeRantau
+            ? calculateDeRantauPricing(body.dependents, rawCurrency)
+            : null;
+        const service = isDeRantau ? null : getServiceById(serviceId);
+
+        if (!isDeRantau && !service) {
+            return NextResponse.json(
+                { error: "Please select a valid visa service." },
+                { status: 400 }
+            );
+        }
+
+        const resolvedId = deRantauPricing ? DE_RANTAU_SERVICE_ID : service!.id;
+        const resolvedName = deRantauPricing ? deRantauPricing.serviceName : service!.name;
+        const resolvedDescription = deRantauPricing
+            ? deRantauPricing.shortDescription
+            : service!.shortDescription;
+        const resolvedAmount = deRantauPricing
+            ? deRantauPricing.amountInMinorUnits
+            : service!.amounts[rawCurrency];
+        const resolvedSlug = deRantauPricing ? "de-rantau-digital-nomad-visa" : service!.countrySlug;
+        const resolvedCategory = deRantauPricing ? "Digital Nomad Pass" : service!.category;
+        const resolvedFeeType = deRantauPricing ? "MDEC + Service Charge" : service!.feeType;
+
         const siteUrl = getSiteUrl(req);
 
         const lineItem = {
             price_data: {
                 currency: rawCurrency,
-                unit_amount: service.amounts[rawCurrency],
+                unit_amount: resolvedAmount,
                 product_data: {
-                    name: service.name,
-                    description: service.shortDescription,
+                    name: resolvedName,
+                    description: resolvedDescription,
                 },
             },
             quantity: 1,
         };
 
         const metadata: Record<string, string> = {
-            service_id: service.id,
-            country_slug: service.countrySlug,
-            service_name: service.name,
-            service_category: service.category,
-            fee_type: service.feeType,
+            service_id: resolvedId,
+            country_slug: resolvedSlug,
+            service_name: resolvedName,
+            service_category: resolvedCategory,
+            fee_type: resolvedFeeType,
             source: "nextpathglobal.my",
         };
         if (customerName) metadata.customer_name = customerName;
@@ -86,8 +107,8 @@ export async function POST(req: NextRequest) {
                 enabled: true,
                 invoice_data: {
                     description: referenceNote
-                        ? `${service.name} — Ref: ${referenceNote}`
-                        : service.name,
+                        ? `${resolvedName} — Ref: ${referenceNote}`
+                        : resolvedName,
                     footer:
                         "NextPath Global Sdn Bhd (ROC: 1637994-A) | Kuala Lumpur & Dhaka | info@nextpathglobal.my",
                     metadata,
