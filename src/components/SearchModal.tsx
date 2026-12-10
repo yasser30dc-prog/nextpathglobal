@@ -25,6 +25,7 @@ const searchData = [
         category: "Residency",
         items: [
             { name: "MM2H Programme", description: "Malaysia My Second Home - Long-term residency with 5-20 year visa options", href: "/services/mm2h", keywords: ["mm2h", "malaysia my second home", "residency", "retirement", "long term"] },
+            { name: "CM2H Programme (Cambodia My Second Home)", description: "10-year renewable Cambodian residency visa from US$50,000 with no minimum stay and pathway to citizenship", href: "/services/cm2h", keywords: ["cm2h", "cambodia", "cambodia my second home", "phnom penh", "khca", "residency", "second home", "citizenship", "10 year visa"] },
             { name: "PVIP Programme", description: "Premium Visa Programme - 20-year residency for global investors", href: "/services/pvip", keywords: ["pvip", "premium", "investor", "investment", "20 year"] },
             { name: "De Rantau / Digital Nomad Visa", description: "Malaysia Digital Nomad Pass for freelancers & remote workers to live in Malaysia", href: "/services/de-rantau-digital-nomad-visa", keywords: ["de rantau", "digital nomad", "nomad pass", "remote work", "freelance visa", "malaysia digital nomad"] },
             { name: "MTEP / Tech Entrepreneur Pass", description: "Malaysia Tech Entrepreneur Programme for digital startup founders and innovators to build ventures in Malaysia", href: "/services/mtep", keywords: ["mtep", "tech entrepreneur", "startup visa", "founder", "mdec", "malaysia tech entrepreneur programme", "entrepreneur pass"] },

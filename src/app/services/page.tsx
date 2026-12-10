@@ -43,6 +43,12 @@ const serviceCategories: ServiceCategory[] = [
                 link: "/services/mm2h"
             },
             {
+                title: "CM2H (Cambodia My Second Home)",
+                description: "10-year renewable Cambodian residency-by-investment visa from US$50,000, with no minimum stay and a pathway to apply for Cambodian citizenship after 5 years.",
+                icon: <Home size={32} className="text-[#c9a84c]" />,
+                link: "/services/cm2h"
+            },
+            {
                 title: "PVIP (Premium Visa Program)",
                 description: "Residency consultation for Malaysia's Premium Visa Program. Secure up to 20 years of elite residency for global investors, entrepreneurs, and high-net-worth individuals.",
                 icon: <Crown size={32} className="text-[#c9a84c]" />,

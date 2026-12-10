@@ -36,6 +36,7 @@ const countries = [
 const services = [
     { value: "business-transformation", label: "Business & Digital Transformation" },
     { value: "mm2h", label: "MM2H (Malaysia My 2nd Home)" },
+    { value: "cm2h", label: "CM2H (Cambodia My Second Home)" },
     { value: "pvip", label: "PVIP (Premium Visa Programs)" },
     { value: "professional-visa", label: "Professional Visa (Employment Pass)" },
     { value: "de-rantau-digital-nomad", label: "De Rantau / Digital Nomad Visa" },

@@ -68,6 +68,7 @@ export default function Footer() {
                         <ul className="space-y-3">
                             <li><Link href="/turkish-citizenship-by-investment" className="text-gray-600 hover:text-primary transition-colors">Turkish Citizenship</Link></li>
                             <li><Link href="/services/mm2h" className="text-gray-600 hover:text-primary transition-colors">MM2H Programme</Link></li>
+                            <li><Link href="/services/cm2h" className="text-gray-600 hover:text-primary transition-colors">CM2H Programme</Link></li>
                             <li><Link href="/services/pvip" className="text-gray-600 hover:text-primary transition-colors">PVIP Programme</Link></li>
                             <li><Link href="/services/tourist-visa" className="text-gray-600 hover:text-primary transition-colors">Tourist Visa</Link></li>
                             <li><Link href="/services/study-abroad" className="text-gray-600 hover:text-primary transition-colors">Study Abroad</Link></li>

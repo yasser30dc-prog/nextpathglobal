@@ -128,6 +128,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
             priority: 0.9,
         },
         {
+            url: `${baseUrl}/services/cm2h`,
+            lastModified: new Date('2026-12-10'),
+            changeFrequency: 'weekly',
+            priority: 0.9,
+        },
+        {
             url: `${baseUrl}/services/business-transformation`,
             lastModified: new Date('2026-10-29'),
             changeFrequency: 'weekly',
