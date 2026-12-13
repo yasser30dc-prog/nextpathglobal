@@ -96,9 +96,9 @@ export const STRIPE_SERVICES: StripeServiceItem[] = [
         id: "cambodia",
         countryName: "Cambodia",
         category: "ASEAN & Asia",
-        myrRinggit: 380,
+        myrRinggit: 300,
         feeNote: "Tourist visa fee (Applying from Malaysia)",
-        processingTime: "1 Working Day",
+        processingTime: "5–7 Working Days",
     }),
     visaItem({
         id: "laos",

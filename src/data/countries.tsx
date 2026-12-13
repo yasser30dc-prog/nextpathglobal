@@ -128,15 +128,17 @@ export const countries: CountryData[] = [
         description: "Home to the magnificent Angkor Wat and warm Khmer hospitality, Cambodia offers a perfect blend of ancient wonders, tropical beaches, and vibrant culture.",
         coverImage: "/assets/countries/cambodia.webp",
         quickFacts: [
-            { icon: <Clock size={20} />, label: "Processing Time", value: "1 Working Day (Estimated only)" },
-            { icon: <DollarSign size={20} />, label: "Fee", value: "RM 380" },
+            { icon: <Clock size={20} />, label: "Processing Time", value: "5-7 Working Days (Estimated only)" },
+            { icon: <DollarSign size={20} />, label: "Fee", value: "RM 300" },
             { icon: <Calendar size={20} />, label: "Validity", value: "90 Days" },
             { icon: <Plane size={20} />, label: "Entry Type", value: "Single Entry" },
-            { icon: <Users size={20} />, label: "Who Can Apply", value: "Living/Travelling in Malaysia" },
+            { icon: <Users size={20} />, label: "Who Can Apply", value: "Anyone can apply from anywhere in the world" },
         ],
         requirements: [
             { icon: <FileText size={20} />, document: "Passport", requirement: "Original passport must be presented at time of application" },
-            { icon: <Building size={20} />, document: "Malaysian Visa", requirement: "Must be valid for a minimum of 6 months" },
+            { icon: <Building size={20} />, document: "Malaysian Visa (If you are in Malaysia)", requirement: "Must be valid for a minimum of 6 months" },
+            { icon: <Landmark size={20} />, document: "Bank Statement", requirement: "Covering the last 3 months" },
+            { icon: <Briefcase size={20} />, document: "Professional Particulars", requirement: "Name Card / Trade License / Company Registration License" },
             { icon: <Camera size={20} />, document: "Photograph", requirement: "1 recent passport-sized photo (35 × 45 mm, white background)" },
         ],
         whyChoose: [
@@ -155,7 +157,7 @@ export const countries: CountryData[] = [
             { step: 1, title: "Prepare Documents", description: "Gather all required documents" },
             { step: 2, title: "Submit Application", description: "Send to NextPath Global" },
             { step: 3, title: "Processing", description: "We handle your visa application" },
-            { step: 4, title: "Get Your Visa", description: "Receive an approved visa in 1 day" },
+            { step: 4, title: "Get Your Visa", description: "Receive an approved visa in 5-7 days" },
         ],
     },
     {
