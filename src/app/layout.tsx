@@ -86,6 +86,7 @@ export const metadata: Metadata = {
     google: "google-site-verification-code", // User should replace with actual code
     other: {
       'agd-partner-manual-verification': '',
+      'p:domain_verify': 'e5044865c1846aafe62dbf166cde6c71',
     },
   },
 };
