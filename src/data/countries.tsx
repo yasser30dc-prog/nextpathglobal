@@ -165,7 +165,7 @@ export const countries: CountryData[] = [
         description: "From pristine beaches to golden temples, bustling night markets to peaceful mountain villages – Thailand offers unforgettable experiences for every traveler.",
         coverImage: "/assets/countries/thailand.webp",
         quickFacts: [
-            { icon: <Clock size={20} />, label: "Processing Time", value: "3-5-7 Working Days (Estimated only)" },
+            { icon: <Clock size={20} />, label: "Processing Time", value: "5-7 Working Days (Estimated only)" },
             { icon: <DollarSign size={20} />, label: "Fee", value: "RM 320 Single Entry\nRM 1,000 Multiple Entry" },
             { icon: <Calendar size={20} />, label: "Validity", value: "90 Days-180 Days" },
             { icon: <Plane size={20} />, label: "Entry Type", value: "Single Entry/Multiple Entry" },
