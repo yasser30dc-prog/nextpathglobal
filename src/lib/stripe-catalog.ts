@@ -307,10 +307,10 @@ export const STRIPE_SERVICES: StripeServiceItem[] = [
         id: "turkey",
         countryName: "Turkey",
         category: "Europe & UK",
-        myrRinggit: 450,
+        myrRinggit: 200,
         feeType: "Service Charge",
-        feeNote: "Service Charge RM 450 (Application Fee RM 250 separate)",
-        processingTime: "3–5 Working Days",
+        feeNote: "Service Charge RM 200 (Application Fee RM 250 separate)",
+        processingTime: "2–3 Weeks",
     }),
     visaItem({
         id: "russia",

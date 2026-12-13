@@ -913,8 +913,8 @@ export const countries: CountryData[] = [
         description: "Straddling two continents, Turkey offers Byzantine wonders, Ottoman palaces, Mediterranean beaches, and the surreal landscapes of Cappadocia.",
         coverImage: "/assets/countries/turkey.webp",
         quickFacts: [
-            { icon: <Clock size={20} />, label: "Processing Time", value: "3-5 Working Days (Estimated only)" },
-            { icon: <DollarSign size={20} />, label: "Fee", value: "Application Fees RM250\nService Charge RM450" },
+            { icon: <Clock size={20} />, label: "Processing Time", value: "2-3 Weeks (Estimated only)" },
+            { icon: <DollarSign size={20} />, label: "Fee", value: "Application Fees RM250\nService Charge RM200" },
             { icon: <Calendar size={20} />, label: "Validity", value: "180 Days" },
             { icon: <Plane size={20} />, label: "Entry Type", value: "Multiple Entry" },
             { icon: <Users size={20} />, label: "Who Can Apply", value: "Those who are living in Malaysia with a Long Term visa" },
@@ -925,6 +925,7 @@ export const countries: CountryData[] = [
             { icon: <Briefcase size={20} />, document: "Employment / Enrollment Confirmation Letter", requirement: "Issued by your employer, university, or college on official letterhead" },
             { icon: <Landmark size={20} />, document: "Bank Statement", requirement: "Covering the last 3 months, with a minimum closing balance of RM 10,000" },
             { icon: <Camera size={20} />, document: "Photograph", requirement: "1 recent passport-sized photo (35 × 45 mm, white background)" },
+            { icon: <Globe size={20} />, document: "Previous Travel History", requirement: "Copies of previous visas and passport pages showing entry and exit stamps from other countries" },
         ],
         whyChoose: [
             { icon: <Landmark size={32} />, title: "Historic Istanbul", description: "Hagia Sophia, Blue Mosque, Topkapi Palace, Grand Bazaar" },
@@ -942,7 +943,7 @@ export const countries: CountryData[] = [
             { step: 1, title: "Prepare Documents", description: "Gather all required documents" },
             { step: 2, title: "Submit Application", description: "Send to NextPath Global" },
             { step: 3, title: "Processing", description: "We handle your visa application" },
-            { step: 4, title: "Get Your Visa", description: "Receive an approved visa in 3-5 days" },
+            { step: 4, title: "Get Your Visa", description: "Receive an approved visa in 2-3 weeks" },
         ],
     },
     {
