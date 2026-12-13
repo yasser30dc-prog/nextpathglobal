@@ -165,10 +165,10 @@ export const countries: CountryData[] = [
         description: "From pristine beaches to golden temples, bustling night markets to peaceful mountain villages – Thailand offers unforgettable experiences for every traveler.",
         coverImage: "/assets/countries/thailand.webp",
         quickFacts: [
-            { icon: <Clock size={20} />, label: "Processing Time", value: "3-5 Working Days (Estimated only)" },
-            { icon: <DollarSign size={20} />, label: "Fee", value: "RM 320" },
-            { icon: <Calendar size={20} />, label: "Validity", value: "90 Days" },
-            { icon: <Plane size={20} />, label: "Entry Type", value: "Single Entry" },
+            { icon: <Clock size={20} />, label: "Processing Time", value: "3-5-7 Working Days (Estimated only)" },
+            { icon: <DollarSign size={20} />, label: "Fee", value: "RM 320 Single Entry\nRM 1,000 Multiple Entry" },
+            { icon: <Calendar size={20} />, label: "Validity", value: "90 Days-180 Days" },
+            { icon: <Plane size={20} />, label: "Entry Type", value: "Single Entry/Multiple Entry" },
             { icon: <Users size={20} />, label: "Who Can Apply", value: "Those who are living or travelling in Malaysia" },
         ],
         requirements: [
@@ -177,6 +177,7 @@ export const countries: CountryData[] = [
             { icon: <Landmark size={20} />, document: "Bank Statement", requirement: "Covering the last 3 months, with a minimum closing balance of RM 3,000 or equivalent in any other currency" },
             { icon: <Briefcase size={20} />, document: "Professional Details", requirement: "Trade License / Business Card / ID Card — As proof of professional details and credentials" },
             { icon: <Camera size={20} />, document: "Photograph", requirement: "1 recent passport-sized photo (35 × 45 mm, white background)" },
+            { icon: <Plane size={20} />, document: "Confirmed Air Ticket", requirement: "To enter & exit from Thailand" },
         ],
         whyChoose: [
             { icon: <Sun size={32} />, title: "Tropical Paradise", description: "World-famous beaches, crystal-clear waters, and stunning islands" },
