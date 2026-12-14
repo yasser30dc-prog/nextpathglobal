@@ -12,9 +12,12 @@
     "generate:webp": "node scripts/generate-webp.js"
   },
   "dependencies": {
+    "@ai-sdk/google": "^4.0.139",
+    "@ai-sdk/react": "^4.0.201",
     "@react-three/drei": "^10.7.7",
     "@react-three/fiber": "^9.4.0",
     "@types/three": "^0.181.0",
+    "ai": "^7.1.5",
     "clsx": "^2.1.1",
     "dotenv": "^17.2.3",
     "framer-motion": "^12.23.24",

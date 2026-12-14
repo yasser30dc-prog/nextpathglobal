@@ -4,6 +4,7 @@ import "./globals.css";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import FacebookPixel from "@/components/layout/FacebookPixel";
+import ChatWidget from "@/components/layout/ChatWidget";
 import { generateOrganizationSchema, generateWebsiteSchema } from "@/lib/metadata";
 
 const inter = Inter({
@@ -127,6 +128,7 @@ export default function RootLayout({
           {children}
         </main>
         <Footer />
+        <ChatWidget />
       </body>
     </html>
   );
