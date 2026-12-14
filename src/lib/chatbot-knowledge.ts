@@ -9,7 +9,10 @@ function formatCountrySummary(): string {
             const docs = country.requirements
                 .map((r) => `${r.document} (${r.requirement})`)
                 .join("; ");
-            return `- ${country.name} (/services/tourist-visa/from-malaysia/${country.slug}): ${facts}. Required docs: ${docs}.`;
+            const notes = country.additionalNotes?.length
+                ? ` Additional notes: ${country.additionalNotes.join(" ")}`
+                : "";
+            return `- ${country.name} (/services/tourist-visa/from-malaysia/${country.slug}): ${facts}. Required docs: ${docs}.${notes}`;
         })
         .join("\n");
 }
@@ -132,8 +135,11 @@ export function buildFallbackReply(query: string): string {
         const docs = matchedCountry.requirements
             .map((r) => `- **${r.document}:** ${r.requirement}`)
             .join("\n");
+        const notes = matchedCountry.additionalNotes?.length
+            ? `\n\n**Additional Information:**\n${matchedCountry.additionalNotes.map((n) => `- ${n}`).join("\n")}`
+            : "";
 
-        return `Here are the latest details for the **${matchedCountry.name} Tourist Visa**:\n\n${facts}\n\n**Required Documents:**\n${docs}\n\nYou can view the full page at [${matchedCountry.name} Visa Details](/services/tourist-visa/from-malaysia/${matchedCountry.slug}), pay online via [Payment Methods](/payment-methods?country=${matchedCountry.slug}), or [Chat on WhatsApp](https://wa.me/601116695249) to start your application.`;
+        return `Here are the latest details for the **${matchedCountry.name} Tourist Visa**:\n\n${facts}\n\n**Required Documents:**\n${docs}${notes}\n\nYou can view the full page at [${matchedCountry.name} Visa Details](/services/tourist-visa/from-malaysia/${matchedCountry.slug}), pay online via [Payment Methods](/payment-methods?country=${matchedCountry.slug}), or [Chat on WhatsApp](https://wa.me/601116695249) to start your application.`;
     }
 
     // 2. Residency / Migration Programs

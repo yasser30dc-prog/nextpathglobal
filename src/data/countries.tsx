@@ -37,6 +37,7 @@ export interface CountryData {
         title: string;
         description: string;
     }[];
+    additionalNotes?: string[];
 }
 
 export const countries: CountryData[] = [
@@ -207,19 +208,26 @@ export const countries: CountryData[] = [
         description: "Modern metropolis meets cultural heritage. World-class education meets business excellence. This is Singapore – where your dreams take flight.",
         coverImage: "/assets/countries/singapore.webp",
         quickFacts: [
-            { icon: <Clock size={20} />, label: "Processing Time", value: "3-8 Working Days (Estimated only)" },
-            { icon: <DollarSign size={20} />, label: "Fee", value: "RM 350" },
+            { icon: <Clock size={20} />, label: "Processing Time", value: "3–8 Working Days\n(May be shorter or longer in some cases)" },
+            { icon: <DollarSign size={20} />, label: "Fee", value: "RM 320\n(Includes embassy fee & service charge)" },
             { icon: <Calendar size={20} />, label: "Validity", value: "60 Days" },
             { icon: <Plane size={20} />, label: "Entry Type", value: "Single/Multiple Entry" },
             { icon: <Users size={20} />, label: "Who Can Apply", value: "Those who are living or travelling in Malaysia" },
         ],
         requirements: [
-            { icon: <FileText size={20} />, document: "Passport", requirement: "Minimum validity of 6 months from the date of travel" },
-            { icon: <Building size={20} />, document: "Malaysian Visa", requirement: "Must be valid for a minimum of 3 months" },
-            { icon: <Briefcase size={20} />, document: "Employment / Enrollment Confirmation Letter", requirement: "Issued by your employer, university, or college on official letterhead" },
-            { icon: <FileText size={20} />, document: "Letter of Introduction (LOI)", requirement: "Issued by the relevant High Commission or Embassy in Malaysia" },
-            { icon: <Landmark size={20} />, document: "Bank Statement", requirement: "Covering the last 3 months, with a minimum closing balance of RM 7,000 or equivalent in any other currency" },
-            { icon: <Camera size={20} />, document: "Photograph", requirement: "1 recent passport-sized photo (35 × 45 mm, white background)" },
+            { icon: <FileText size={20} />, document: "Passport", requirement: "Copy of the passport information/bio page (the original passport must be handed in on the day of submission)" },
+            { icon: <Building size={20} />, document: "Malaysian Visa", requirement: "Copy of Malaysian visa (if applicable)" },
+            { icon: <Briefcase size={20} />, document: "NOC / LOE (Based on Occupation)", requirement: "Students: from the college/university • Employees: from the company • Business owners: trade licence and business card" },
+            { icon: <Users size={20} />, document: "Spouse's Passport (Dependent Visas)", requirement: "For dependent visas: copy of the spouse's passport" },
+            { icon: <FileText size={20} />, document: "Invitation Letter / LOI", requirement: "Invitation letter, or a Letter of Introduction (LOI) from the embassy or high commission" },
+            { icon: <FileText size={20} />, document: "Marriage Certificate", requirement: "Required for couples" },
+            { icon: <Landmark size={20} />, document: "Bank Statement (Last 3 Months)", requirement: "Must hold at least RM 7,000 or equivalent in another currency. On the day of submission, a screenshot of the account balance or a mini statement must be provided." },
+            { icon: <Camera size={20} />, document: "Photograph", requirement: "1 copy (35 × 45 mm, white background), taken within the last 3 months. A soft copy of the same photo must also be sent by email or WhatsApp." },
+        ],
+        additionalNotes: [
+            "If you need a Letter of Introduction (LOI) from any country's embassy or high commission in Malaysia, we will guide you through the application. You will need to submit and collect it yourself.",
+            "Printing bank statements costs RM 0.50 (50 sen) per page.",
+            "On the day of submission, you must provide a screenshot of your current balance from your banking app or website, or a mini statement from an ATM. It must show a minimum balance of RM 7,000 (Malaysian bank account) or the equivalent in another currency.",
         ],
         whyChoose: [
             { icon: <Building size={32} />, title: "Business Hub", description: "Asia’s premier financial centre with endless opportunities for growth and innovation" },

@@ -4,7 +4,7 @@ import React from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowLeft, ArrowRight, CheckCircle2, FileText, DollarSign, MapPin, CreditCard } from "lucide-react";
+import { ArrowLeft, ArrowRight, CheckCircle2, FileText, DollarSign, MapPin, CreditCard, Info } from "lucide-react";
 import { CountryData } from "../../data/countries";
 
 interface DestinationCardProps {
@@ -161,6 +161,32 @@ const CountryPageTemplate: React.FC<CountryPageTemplateProps> = ({ country, back
                                 ))}
                             </div>
                         </motion.section>
+
+                        {/* Additional Information Section */}
+                        {country.additionalNotes && country.additionalNotes.length > 0 && (
+                            <motion.section
+                                initial={{ opacity: 0, y: 20 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                viewport={{ once: true }}
+                                transition={{ duration: 0.6 }}
+                                className="bg-amber-50/70 p-8 rounded-2xl shadow-sm border border-amber-200/80"
+                            >
+                                <h2 className="text-2xl font-bold mb-6 text-gray-900 flex items-center gap-3">
+                                    <span className="bg-amber-100 p-2 rounded-lg text-amber-700">
+                                        <Info size={24} />
+                                    </span>
+                                    Additional Information
+                                </h2>
+                                <ul className="space-y-3.5">
+                                    {country.additionalNotes.map((note, index) => (
+                                        <li key={index} className="flex items-start gap-3 text-sm md:text-base text-gray-700 leading-relaxed">
+                                            <span className="mt-2 h-2 w-2 rounded-full bg-amber-600 shrink-0" aria-hidden="true" />
+                                            <span>{note}</span>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </motion.section>
+                        )}
 
                         {/* Application Process */}
                         <motion.section
