@@ -19,7 +19,6 @@ import {
   FileSignature,
 } from "lucide-react";
 import ContactForm from "@/components/ContactForm";
-import WhatsAppButton from "@/components/WhatsAppButton";
 import TouristVisaSelector from "@/components/TouristVisaSelector";
 import { partnerInstitutions } from "@/data/malaysia-partners";
 
@@ -289,9 +288,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
-      {/* 6. WhatsApp Button */}
-      <WhatsAppButton />
     </div>
   );
 }
