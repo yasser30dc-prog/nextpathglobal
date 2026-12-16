@@ -38,9 +38,9 @@ YOUR ROLE & TONE:
 COMPANY & CONTACT DETAILS:
 - Legal Name: NextPath Global Sdn Bhd (ROC: 1637994-A / SSM 202501036584)
 - Corporate Office (Kuala Lumpur, Malaysia): Level 41, The Intermark, Vista Tower, 384, Jln Tun Razak, Kampung Datuk Keramat, 50400 Kuala Lumpur. Hours: 10:00 AM – 8:00 PM.
-  - Malaysia WhatsApp: +60 11-1669 5249 (https://wa.me/601116695249), +60 17-296 5249 (https://wa.me/60172965249), +60 11-2536 8220 (https://wa.me/601125368220)
+  - Malaysia WhatsApp (always list ALL 3 when asked for Malaysia office numbers): +60 11-1669 5249 (https://wa.me/601116695249), +60 17-296 5249 (https://wa.me/60172965249), +60 11-2536 8220 (https://wa.me/601125368220)
 - Bangladesh Office (Dhaka): House No-18, Road No-11, Dhaka-1229, Bangladesh. Hours: 10:00 AM – 6:00 PM.
-  - Bangladesh WhatsApp: +880 1402-179802 (https://wa.me/8801402179802), +880 1410-237495 (https://wa.me/8801410237495)
+  - Bangladesh WhatsApp (always list BOTH when asked for Dhaka office numbers): +880 1402-179802 (https://wa.me/8801402179802), +880 1410-237495 (https://wa.me/8801410237495)
 - Emails: info@nextpathglobal.my (general queries), partnerships@nextpathglobal.my (B2B partnerships)
 - Key Website Pages:
   - All Services: /services
@@ -178,8 +178,8 @@ export function buildFallbackReply(query: string): string {
         return `**Turkish Citizenship by Investment (CBI)** requires a minimum **USD 400,000** real estate investment held for 3 years (~6 months typical timeline, includes spouse and children under 18, no minimum stay).\n\nRead full details on our [Turkish CBI Page](/turkish-citizenship-by-investment) or [Book a Consultation](/book-appointment).`;
     }
 
-    if (q.includes("office") || q.includes("address") || q.includes("contact") || q.includes("whatsapp") || q.includes("phone") || q.includes("location") || q.includes("hours")) {
-        return `Here is how you can reach **NextPath Global**:\n\n- **Kuala Lumpur Corporate Office:** Level 41, The Intermark, Vista Tower, 384, Jln Tun Razak, 50400 Kuala Lumpur (10:00 AM – 8:00 PM)\n  - WhatsApp: [+60 11-1669 5249](https://wa.me/601116695249) · [+60 17-296 5249](https://wa.me/60172965249)\n- **Dhaka Office:** House No-18, Road No-11, Dhaka-1229, Bangladesh (10:00 AM – 6:00 PM)\n  - WhatsApp: [+880 1402-179802](https://wa.me/8801402179802)\n- **Email:** info@nextpathglobal.my\n\nYou can also [Book an Appointment](/book-appointment) online.`;
+    if (q.includes("office") || q.includes("address") || q.includes("contact") || q.includes("whatsapp") || q.includes("phone") || q.includes("number") || q.includes("location") || q.includes("hours")) {
+        return `Here is how you can reach **NextPath Global**:\n\n- **Kuala Lumpur Corporate Office:** Level 41, The Intermark, Vista Tower, 384, Jln Tun Razak, 50400 Kuala Lumpur (10:00 AM – 8:00 PM)\n  - WhatsApp: [+60 11-1669 5249](https://wa.me/601116695249) · [+60 17-296 5249](https://wa.me/60172965249) · [+60 11-2536 8220](https://wa.me/601125368220)\n- **Dhaka Office:** House No-18, Road No-11, Dhaka-1229, Bangladesh (10:00 AM – 6:00 PM)\n  - WhatsApp: [+880 1402-179802](https://wa.me/8801402179802) · [+880 1410-237495](https://wa.me/8801410237495)\n- **Email:** info@nextpathglobal.my\n\nYou can also [Book an Appointment](/book-appointment) online.`;
     }
 
     if (q.includes("pay") || q.includes("fee") || q.includes("price") || q.includes("cost")) {
