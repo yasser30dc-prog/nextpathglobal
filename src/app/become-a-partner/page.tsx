@@ -22,7 +22,7 @@ import {
 export const metadata: Metadata = {
     title: "Become a Partner | B2B Education & Agent Programme | NextPath Global",
     description:
-        "Teachers, lecturers and education professionals: join NextPath Global as an official B2B partner. Guide students to top universities in Malaysia, Europe, and China, and grow your income through education.",
+        "Teachers, lecturers and education professionals: join NextPath Global as an official B2B partner. Guide students to top universities in Malaysia, China, and Spain, and grow your income through education.",
     alternates: {
         canonical: "https://nextpathglobal.my/become-a-partner",
     },
@@ -191,7 +191,7 @@ export default function BecomeAPartnerPage() {
                                 <div className="space-y-3 mb-6">
                                     <div className="flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-white/10 text-xs sm:text-sm">
                                         <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-                                        <span>Direct submissions for Malaysia, Europe & China</span>
+                                        <span>Direct submissions for Malaysia, China &amp; Spain</span>
                                     </div>
                                     <div className="flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-white/10 text-xs sm:text-sm">
                                         <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
@@ -337,7 +337,7 @@ export default function BecomeAPartnerPage() {
                                 </div>
 
                                 <p className="text-xs sm:text-sm text-blue-200/80 leading-relaxed">
-                                    We maintain direct partnership agreements with leading public and private universities across Malaysia, European pathway providers, and accredited institutions in China. Our processing desk manages files with complete precision from initial offer letter to visa approval.
+                                    We maintain direct partnership agreements with leading public and private universities across Malaysia, partner institutions in Spain, and accredited institutions in China. Our processing desk manages files with complete precision from initial offer letter to visa approval.
                                 </p>
                             </div>
 

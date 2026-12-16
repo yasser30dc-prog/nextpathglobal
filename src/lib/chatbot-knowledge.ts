@@ -94,7 +94,7 @@ CORE SERVICES (NON-TOURIST VISA):
    - Total processing cost: RM 3,500.
 
 9. Study Abroad & Student Consultancy (/services/study-abroad):
-   - Destinations: Malaysia (/study-malaysia/universities, /study-malaysia/colleges, /study-malaysia/university-colleges), Spain, China, Australia, France, Ireland & selected European universities.
+   - Destinations: ONLY Malaysia (/study-malaysia/universities, /study-malaysia/colleges, /study-malaysia/university-colleges), China (/services/study-abroad/china), and Spain (/services/study-abroad/spain). NextPath Global does NOT offer university admission services for other countries (such as Australia, UK, USA, Canada, France, or Ireland).
    - Benefit: Direct dealings with partner universities, transparent process, and free admission support in most cases for partner universities.
    - Start with [Free Registration](/free-registration) or [Student Assessment](/student-assessment).
 
@@ -171,7 +171,7 @@ export function buildFallbackReply(query: string): string {
     }
 
     if (q.includes("study") || q.includes("student") || q.includes("university") || q.includes("college")) {
-        return `NextPath Global provides **Student Consultancy & University Admission** for **Malaysia, Spain, China, Australia, France, Ireland**, and selected European universities — with **free admission support** in most cases for partner universities.\n\n- Explore [Study Abroad](/services/study-abroad) or [Universities in Malaysia](/study-malaysia/universities)\n- Start with [Free Registration](/free-registration) or [Student Assessment](/student-assessment)`;
+        return `NextPath Global provides **Student Consultancy & University Admission** exclusively for **Malaysia, China, and Spain** — with **free admission support** in most cases for partner universities.\n\n- Explore [Study in Malaysia](/services/study-abroad/malaysia), [Study in China](/services/study-abroad/china), or [Study in Spain](/services/study-abroad/spain)\n- Browse [Universities in Malaysia](/study-malaysia/universities) or start your [Student Assessment](/student-assessment)`;
     }
 
     if (q.includes("citizenship") || q.includes("cbi") || q.includes("turkish")) {

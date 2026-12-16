@@ -129,7 +129,7 @@ const STATIC_SEARCH_DATA: SearchCategory[] = [
         items: [
             {
                 name: "Study Abroad Services",
-                description: "University admission guidance and student visa support for Malaysia, Spain, China, Australia & Europe",
+                description: "University admission guidance and student visa support for Malaysia, China, and Spain",
                 href: "/services/study-abroad",
                 keywords: ["study", "study abroad", "student visa", "education", "university", "college", "admission", "international student"],
             },
@@ -143,19 +143,13 @@ const STATIC_SEARCH_DATA: SearchCategory[] = [
                 name: "Study in Spain",
                 description: "British & European degrees in Barcelona through C3S Business School and partner institutions",
                 href: "/services/study-abroad/spain",
-                keywords: ["study in spain", "spain university", "barcelona", "c3s", "europe study"],
+                keywords: ["study in spain", "spain university", "barcelona", "c3s"],
             },
             {
                 name: "Study in China",
                 description: "Scholarships and degree programs at leading partner universities across China",
                 href: "/services/study-abroad/china",
                 keywords: ["study in china", "china scholarship", "china university", "csc"],
-            },
-            {
-                name: "Study in Australia",
-                description: "Higher education admission and student visa support for Australian universities",
-                href: "/services/study-abroad/australia",
-                keywords: ["study in australia", "australia university", "australia student visa"],
             },
             {
                 name: "Malaysian Universities Directory",

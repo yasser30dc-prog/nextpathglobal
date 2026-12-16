@@ -752,12 +752,8 @@ export default function StudentAssessmentPage() {
                 <div className="country-grid">
                   {[
                     { val: "Malaysia", flag: "🇲🇾", name: "Malaysia" },
-                    { val: "Spain", flag: "🇪🇸", name: "Spain" },
-                    { val: "Australia", flag: "🇦🇺", name: "Australia" },
                     { val: "China", flag: "🇨🇳", name: "China" },
-                    { val: "USA", flag: "🇺🇸", name: "USA" },
-                    { val: "Canada", flag: "🇨🇦", name: "Canada" },
-                    { val: "Other", flag: "🌍", name: "Other / Any" },
+                    { val: "Spain", flag: "🇪🇸", name: "Spain" },
                   ].map((c) => (
                     <div
                       key={c.val}

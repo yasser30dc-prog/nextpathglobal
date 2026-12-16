@@ -22,7 +22,7 @@ const REACH_OPTIONS = [
 
 const PROGRAM_OPTIONS = [
     "Study in Malaysia (Universities & Colleges)",
-    "Study in Spain & Europe",
+    "Study in Spain",
     "Study in China (Scholarships & MBBS)",
     "Residency & Migration (MM2H / PVIP / Work Permits)",
     "All Study Abroad & Residency Programs",

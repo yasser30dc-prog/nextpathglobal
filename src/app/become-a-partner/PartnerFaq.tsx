@@ -36,9 +36,9 @@ const FAQ_DATA: FaqItem[] = [
         highlight: "NextPath handles complete end-to-end admissions & student visa processing",
     },
     {
-        question: "Can I refer students for programs other than Malaysia (e.g. Europe, China, or Residency)?",
-        answer: "Yes! In addition to our premier network of 50+ Malaysian universities (Sunway, APU, Taylor's, UCSI, MAHSA, etc.), partners can refer students for accredited European institutions (Spain, Romania, Czech Republic), premier Chinese universities (clinical medicine / MBBS, engineering, business scholarships), and residency pathways like MM2H and PVIP.",
-        highlight: "Comprehensive portfolio covering Malaysia, Spain, Europe, China & Residency",
+        question: "Can I refer students for programs other than Malaysia (e.g. China, Spain, or Residency)?",
+        answer: "Yes! In addition to our premier network of 50+ Malaysian universities (Sunway, APU, Taylor's, UCSI, MAHSA, etc.), partners can refer students for accredited partner institutions in Spain (C3S Business School), premier Chinese universities (clinical medicine / MBBS, engineering, business scholarships), and residency pathways like MM2H and PVIP.",
+        highlight: "Comprehensive portfolio covering Malaysia, China, Spain & Residency",
     },
     {
         question: "What promotional materials and assistance do I receive?",
