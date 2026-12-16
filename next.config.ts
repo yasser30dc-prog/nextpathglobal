@@ -122,6 +122,16 @@ const nextConfig: NextConfig = {
         destination: '/services/tourist-visa',
         permanent: true,
       },
+      {
+        source: '/services/employment-pass',
+        destination: '/services',
+        permanent: true,
+      },
+      {
+        source: '/services/employment-pass/:path*',
+        destination: '/services',
+        permanent: true,
+      },
     ];
   },
   async headers() {

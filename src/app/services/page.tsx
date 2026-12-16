@@ -62,12 +62,6 @@ const serviceCategories: ServiceCategory[] = [
         coverImage: "/assets/cover-corporate-mobility.png",
         services: [
             {
-                title: "Employment Pass",
-                description: "End-to-end work visa sponsorship coordination (EP Category I, II, & III) for expatriates, executives, and skilled corporate talents looking to establish their careers in Malaysia.",
-                icon: <ShieldCheck size={32} className="text-[#c9a84c]" />,
-                link: "/services/employment-pass"
-            },
-            {
                 title: "De Rantau / Digital Nomad Visa",
                 description: "Official MDEC Malaysia Nomad Pass processing for digital and non-digital remote workers and freelancers to live and work in Malaysia for up to 4 years (initial 3–12 months, renewable up to 48 months).",
                 icon: <Globe size={32} className="text-[#c9a84c]" />,

@@ -99,12 +99,6 @@ const STATIC_SEARCH_DATA: SearchCategory[] = [
         category: "Work Permits & Corporate Services",
         items: [
             {
-                name: "Malaysia Employment Pass (EP)",
-                description: "Work visa sponsorship coordination for EP Category 1, 2 & 3 expatriates and executives",
-                href: "/services/employment-pass",
-                keywords: ["work", "employment", "job", "professional", "ep", "work permit", "work visa", "expat", "category 1", "category 2", "category 3"],
-            },
-            {
                 name: "European Work Permit Process",
                 description: "Compliant work permit filing, employer matching guidance, and relocation for Europe",
                 href: "/contact",

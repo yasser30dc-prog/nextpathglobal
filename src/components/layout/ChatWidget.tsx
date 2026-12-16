@@ -18,8 +18,8 @@ const QUICK_PROMPTS = [
     "Thailand & Cambodia visa fees",
     "MM2H & CM2H residency tiers",
     "DE Rantau digital nomad visa",
-    "Study abroad & partner universities",
-    "Malaysia Employment Pass",
+    "Study abroad (Malaysia, China, Spain)",
+    "Turkish Citizenship by Investment",
     "Offices & WhatsApp contact",
 ];
 
@@ -256,7 +256,7 @@ export default function ChatWidget() {
                         <div className="flex justify-start">
                             <div className="max-w-[88%] rounded-2xl rounded-tl-sm border border-gray-200/80 bg-white px-3.5 py-2.5 text-sm text-gray-700 shadow-sm">
                                 <p className="leading-relaxed">
-                                    Hello! 👋 I&apos;m the <strong className="font-semibold text-gray-900">NextPath Global</strong> assistant. Ask me about any of our services — tourist visas, MM2H, CM2H, PVIP, DE Rantau, MTEP, Employment Pass, Study Abroad, or office locations.
+                                    Hello! 👋 I&apos;m the <strong className="font-semibold text-gray-900">NextPath Global</strong> assistant. Ask me about any of our services — tourist visas, MM2H, CM2H, PVIP, DE Rantau, MTEP, Study Abroad, or office locations.
                                 </p>
                             </div>
                         </div>

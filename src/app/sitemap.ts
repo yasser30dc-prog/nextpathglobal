@@ -140,12 +140,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
             priority: 0.9,
         },
         {
-            url: `${baseUrl}/services/employment-pass`,
-            lastModified: new Date('2026-03-14'),
-            changeFrequency: 'monthly',
-            priority: 0.8,
-        },
-        {
             url: `${baseUrl}/services/study-abroad/spain`,
             lastModified: new Date('2026-05-24'),
             changeFrequency: 'monthly',

@@ -79,11 +79,9 @@ CORE SERVICES (NON-TOURIST VISA):
    - Tracks: 1-Year Pass (New Tech Entrepreneur / PVP — requires Malaysia Digital Hub tenancy) or 5-Year Pass (Established Tech Entrepreneur / Residence Pass — requires 3+ yrs business ops & 2 yrs financials, supports spouse/children/parents).
    - Financial requirement: Min RM 50,000 liquid personal bank balance held for 3 consecutive months.
 
-6. Employment Pass (EP) Malaysia (/services/employment-pass) & European Work Permits (/contact):
-   - Malaysia EP Category 1: Monthly salary RM 10,000+ (validity up to 5 years).
-   - Malaysia EP Category 2: Monthly salary RM 5,000–RM 9,999 (validity up to 2 years).
-   - Malaysia EP Category 3: Monthly salary RM 3,000–RM 4,999.
-   - Typical processing: 3–4 months once complete documents are submitted. We also assist with compliant European work permit processes.
+6. European Work Permits (/contact):
+   - Compliant work permit filing, employer matching guidance, and relocation coordination for selected European nations (typical processing 3–4 months once complete documents are submitted).
+   - NOTE: NextPath Global does NOT currently offer Malaysia Employment Pass (EP) services. If a user asks about Malaysia Employment Pass, politely inform them that we are not offering Malaysia Employment Pass services at this time, and mention available alternatives such as DE Rantau Digital Nomad Visa, MTEP Tech Entrepreneur Pass, MM2H, or European Work Permits.
 
 7. Turkish Citizenship by Investment (CBI) (/turkish-citizenship-by-investment):
    - Minimum USD 400,000 real estate investment held for 3 years; typical timeline ~6 months; includes main applicant, spouse, and children under 18; no minimum stay requirement; visa-free/VOA access to 110+ destinations.
@@ -166,8 +164,12 @@ export function buildFallbackReply(query: string): string {
         return `**MTEP (Malaysia Tech Entrepreneur Programme)** lets tech founders launch 100% foreign-owned digital companies in Malaysia with a **1-Year** (New Tech Entrepreneur) or **5-Year** (Established Tech Entrepreneur) pass.\n\n- **Liquid Bank Balance:** Min RM 50,000 held for 3 consecutive months\n\nExplore requirements on our [MTEP Page](/services/mtep) or [Book a Consultation](/book-appointment).`;
     }
 
-    if (q.includes("employment") || q.includes("work permit") || q.includes("work visa") || /\bep\b/.test(q)) {
-        return `We assist with **Malaysia Employment Passes (EP)** and **European Work Permits**:\n\n- **EP Category 1:** RM 10,000+/month (up to 5 years)\n- **EP Category 2:** RM 5,000–RM 9,999/month (up to 2 years)\n- **EP Category 3:** RM 3,000–RM 4,999/month\n\nLearn more on our [Employment Pass Page](/services/employment-pass) or [Contact Us](/contact) for a profile assessment.`;
+    if (q.includes("employment") || /\bep\b/.test(q)) {
+        return `We are currently **not offering Malaysia Employment Pass (EP)** services.\n\nHowever, we can help with alternative pathways such as:\n- **DE Rantau Digital Nomad Visa** ([View Details](/services/de-rantau-digital-nomad-visa))\n- **MTEP Tech Entrepreneur Pass** ([View Details](/services/mtep))\n- **European Work Permits** ([Contact Us](/contact))\n- **MM2H / CM2H / PVIP Residency** ([All Services](/services))`;
+    }
+
+    if (q.includes("work permit") || q.includes("work visa")) {
+        return `We assist with **European Work Permits** as well as MDEC's **DE Rantau Digital Nomad Visa** and **MTEP Tech Entrepreneur Pass** in Malaysia (note: we do not currently offer Malaysia Employment Pass services).\n\nExplore [DE Rantau](/services/de-rantau-digital-nomad-visa), [MTEP](/services/mtep), or [Contact Us](/contact) for a consultation.`;
     }
 
     if (q.includes("study") || q.includes("student") || q.includes("university") || q.includes("college")) {
@@ -190,5 +192,5 @@ export function buildFallbackReply(query: string): string {
         return `We also provide:\n\n- **Business Set Up in Malaysia** (SSM registration, corporate banking, trade licensing)\n- **Document Attestation** (notarization, legalisation, MOFA) & **Good Conduct Certificates**\n- **Worldwide Air Tickets & Hotel Bookings**\n- **Business & Digital Transformation** ([View Details](/services/business-transformation))\n\nReach out via [Contact Us](/contact) or [Chat on WhatsApp](https://wa.me/601116695249) for a tailored quote.`;
     }
 
-    return `Welcome to **NextPath Global**! I can help you with any of our services:\n\n- **Tourist Visas** (40+ countries — ask me for any country's fee, processing time, or documents, or browse [Tourist Visas](/services/tourist-visa/from-malaysia))\n- **Long-Term Residency:** [MM2H](/services/mm2h), [CM2H](/services/cm2h), [PVIP](/services/pvip), [DE Rantau](/services/de-rantau-digital-nomad-visa), [MTEP](/services/mtep), [Turkish CBI](/turkish-citizenship-by-investment)\n- **Work & Study:** [Employment Pass](/services/employment-pass), [Study Abroad](/services/study-abroad)\n- **Travel, Attestation & Business Setup:** [All Services](/services)\n\nAsk me about a specific destination or service, [Book an Appointment](/book-appointment), or [Chat on WhatsApp](https://wa.me/601116695249).`;
+    return `Welcome to **NextPath Global**! I can help you with any of our services:\n\n- **Tourist Visas** (40+ countries — ask me for any country's fee, processing time, or documents, or browse [Tourist Visas](/services/tourist-visa/from-malaysia))\n- **Long-Term Residency:** [MM2H](/services/mm2h), [CM2H](/services/cm2h), [PVIP](/services/pvip), [DE Rantau](/services/de-rantau-digital-nomad-visa), [MTEP](/services/mtep), [Turkish CBI](/turkish-citizenship-by-investment)\n- **Study Abroad (Malaysia, China & Spain):** [Study Abroad](/services/study-abroad)\n- **Travel, Attestation & Business Setup:** [All Services](/services)\n\nAsk me about a specific destination or service, [Book an Appointment](/book-appointment), or [Chat on WhatsApp](https://wa.me/601116695249).`;
 }

@@ -49,7 +49,6 @@ export default function ContactForm() {
                         <option value="MM2H (Malaysia My 2nd Home)">MM2H (Malaysia My 2nd Home)</option>
                         <option value="CM2H (Cambodia My Second Home)">CM2H (Cambodia My Second Home)</option>
                         <option value="PVIP (Premium Visa Programs)">PVIP (Premium Visa Programs)</option>
-                        <option value="Professional Visa (Employment Pass)">Professional Visa (Employment Pass)</option>
                         <option value="De Rantau / Digital Nomad Visa">De Rantau / Digital Nomad Visa</option>
                         <option value="MTEP (Malaysia Tech Entrepreneur Programme)">MTEP (Malaysia Tech Entrepreneur Programme)</option>
                         <option value="Study Malaysia">Study Malaysia</option>

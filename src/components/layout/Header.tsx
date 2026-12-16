@@ -35,7 +35,6 @@ const navLinks: NavLink[] = [
             { name: "MM2H", href: "/services/mm2h" },
             { name: "CM2H", href: "/services/cm2h" },
             { name: "PVIP", href: "/services/pvip" },
-            { name: "Employment Pass", href: "/services/employment-pass" },
             { name: "De Rantau / Digital Nomad Visa", href: "/services/de-rantau-digital-nomad-visa" },
             { name: "MTEP / Tech Entrepreneur Pass", href: "/services/mtep" },
             { name: "Turkey Citizenship", href: "/turkish-citizenship-by-investment" },

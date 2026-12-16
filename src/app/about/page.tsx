@@ -232,7 +232,7 @@ export default function About() {
                                     {[
                                         "Deliver honest, ethical, and tailored admissions consultation for world-class universities.",
                                         "Facilitate seamless MM2H, PVIP, and Turkish Citizenship applications for global families.",
-                                        "Empower corporate clients and tech founders with compliant employment passes and MDEC visas.",
+                                        "Empower corporate clients and tech founders with compliant MDEC visas and business setup support.",
                                         "Provide fast-track, hassle-free tourist visa processing for 40+ destinations worldwide.",
                                         "Uphold meticulous document legalisation, police clearance, and travel concierge standards."
                                     ].map((item, i) => (
@@ -578,7 +578,7 @@ export default function About() {
                         </div>
                     </motion.div>
 
-                    {/* 6. Employment Pass & Corporate Mobility */}
+                    {/* 6. Business Set Up & Corporate Mobility */}
                     <motion.div
                         initial={{ opacity: 0, y: 20 }}
                         whileInView={{ opacity: 1, y: 0 }}
@@ -596,32 +596,32 @@ export default function About() {
                                 </span>
                             </div>
                             <h3 className="text-2xl font-bold mb-3 text-gray-900 group-hover:text-primary transition-colors">
-                                Employment Pass & Corporate Mobility
+                                Business Set Up &amp; Corporate Mobility
                             </h3>
                             <p className="text-gray-600 text-sm leading-relaxed mb-6">
-                                Expatriate corporate mobility solutions for companies and skilled executives, including Employment Pass (Category I, II, & III) and business establishment in Malaysia.
+                                Corporate incorporation and business mobility solutions for entrepreneurs and companies establishing operations in Malaysia and across Europe.
                             </p>
                             <ul className="space-y-2.5 text-xs text-gray-600 mb-6">
                                 <li className="flex items-center gap-2">
                                     <CheckCircle size={14} className="text-secondary" />
-                                    <span>ESD company account registration & quota applications</span>
+                                    <span>SSM company incorporation &amp; corporate bank setups</span>
                                 </li>
                                 <li className="flex items-center gap-2">
                                     <CheckCircle size={14} className="text-secondary" />
-                                    <span>EP Category I, II, & III work visa sponsorship</span>
+                                    <span>Trade licensing &amp; foreign ownership compliance</span>
                                 </li>
                                 <li className="flex items-center gap-2">
                                     <CheckCircle size={14} className="text-secondary" />
-                                    <span>SSM company incorporation & corporate bank setups</span>
+                                    <span>European work permit coordination &amp; relocation</span>
                                 </li>
                             </ul>
                         </div>
                         <div className="pt-4 border-t border-gray-100">
                             <Link
-                                href="/services/employment-pass"
+                                href="/contact"
                                 className="text-sm font-bold text-primary hover:text-primary-hover inline-flex items-center gap-1 group-hover:gap-2 transition-all"
                             >
-                                Employment Pass Guide <ArrowRight size={16} />
+                                Enquire Now <ArrowRight size={16} />
                             </Link>
                         </div>
                     </motion.div>
@@ -1046,7 +1046,7 @@ export default function About() {
                             Ready to Begin Your Next Chapter?
                         </h2>
                         <p className="text-base md:text-lg text-gray-300 mb-10 leading-relaxed">
-                            Whether you are applying for university admission, long-term golden residency, citizenship by investment, corporate employment passes, or a worldwide tourist visa, our licensed advisors are ready to assist.
+                            Whether you are applying for university admission, long-term golden residency, citizenship by investment, MDEC tech passes, or a worldwide tourist visa, our licensed advisors are ready to assist.
                         </p>
 
                         <div className="flex flex-col gap-5 items-center justify-center">

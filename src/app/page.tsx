@@ -165,14 +165,8 @@ export default function Home() {
               },
               {
                 categoryName: "Corporate Mobility & Work Permits",
-                description: "Expatriate employment permits and global trade structures.",
+                description: "European work permits and business setup solutions.",
                 services: [
-                  {
-                    title: "Employment Pass",
-                    description: "End-to-end work visa sponsorship (EP Category I, II, & III) for expatriates and skilled executives in Malaysia.",
-                    icon: <ShieldCheck size={28} className="text-[#c9a84c]" />,
-                    link: "/services/employment-pass"
-                  },
                   {
                     title: "European Work Permit Process",
                     description: "Fully compliant work permit coordination, document mapping, and immigration pathways to European nations.",

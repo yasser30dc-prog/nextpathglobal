@@ -53,7 +53,7 @@ const faqData: FAQSection[] = [
         items: [
             {
                 question: "Q6. What types of professional visas do you process?",
-                answer: "We help with Malaysia's Category 2 Professional Visa, employment passes, and selected Europe work permits under verified companies."
+                answer: "We help with MDEC passes (DE Rantau Digital Nomad Visa and MTEP Tech Entrepreneur Pass) as well as selected Europe work permits under verified companies."
             },
             {
                 question: "Q7. How long does a professional visa process take?",
