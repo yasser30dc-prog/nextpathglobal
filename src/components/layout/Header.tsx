@@ -6,6 +6,7 @@ import Image from "next/image";
 import { Menu, X, ChevronDown, Search } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import SearchModal from "@/components/SearchModal";
+import LanguageSwitcher, { GoogleTranslateHost } from "@/components/layout/LanguageSwitcher";
 
 interface NavLink {
     name: string;
@@ -136,6 +137,8 @@ export default function Header() {
                             )}
                         </div>
                     ))}
+                    {/* Language Switcher */}
+                    <LanguageSwitcher />
                     {/* Search Button */}
                     <button
                         type="button"
@@ -155,6 +158,7 @@ export default function Header() {
 
                 {/* Mobile / Tablet Actions */}
                 <div className="flex items-center gap-2 sm:gap-3 xl:hidden">
+                    <LanguageSwitcher compact />
                     <button
                         type="button"
                         onClick={() => setIsSearchOpen(true)}
@@ -271,6 +275,8 @@ export default function Header() {
 
             {/* Search Modal */}
             <SearchModal isOpen={isSearchOpen} onClose={() => setIsSearchOpen(false)} />
+            {/* Hidden Google Translate Host */}
+            <GoogleTranslateHost />
         </header>
     );
 }
