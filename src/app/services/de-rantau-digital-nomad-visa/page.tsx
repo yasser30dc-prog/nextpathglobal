@@ -613,6 +613,7 @@ export default function DeRantauDigitalNomadVisa() {
                             <ul className="space-y-4">
                                 {[
                                     "Passport all pages (must have a minimum of 6 empty pages and at least 14 months remaining validity)",
+                                    "Passport-sized photograph (35 × 45 mm, white background)",
                                     "Latest CV",
                                     "Latest 3 months bank statement",
                                     "Latest 3 months income statement or latest tax returns",
@@ -622,7 +623,8 @@ export default function DeRantauDigitalNomadVisa() {
                                     "Personal bond (to fill out the prescribed form — can be submitted after approval)",
                                     "Highest education certificate",
                                     "Medical insurance enrolment certificate valid in Malaysia (must also cover dependent, if any — can be submitted after approval)",
-                                    "Inland Revenue Board of Malaysia tax registration slip"
+                                    "Inland Revenue Board of Malaysia tax registration slip",
+                                    "Dependent documents (if applicable): dependent's passport copy, relationship with the applicant, dependent's contact number, email ID, residential address, and professional documents"
                                 ].map((item, index) => (
                                     <li key={index} className="flex items-start gap-3 p-3 bg-white rounded-xl border border-gray-100 shadow-sm">
                                         <CheckCircle2 className="text-emerald-600 shrink-0 mt-0.5" size={20} />
