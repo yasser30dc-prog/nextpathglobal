@@ -578,10 +578,10 @@ export default function DeRantauDigitalNomadVisa() {
                                     "Latest 3 months sales or service invoices",
                                     "A valid project contract with a contract period of 3 months or more (combination of contracts from multiple companies will also be accepted)",
                                     "Applicant's portfolio, accolades, or awards received (for the main applicant)",
-                                    "Personal bond (to fill out the prescribed form)",
+                                    "Personal bond (to fill out the prescribed form — can be submitted after approval)",
                                     "Letter of good conduct (issued by authority body in respective country or current residence)",
                                     "Highest education certificate",
-                                    "Medical insurance enrolment certificate which is valid in Malaysia (must also cover dependent, if any)",
+                                    "Medical insurance enrolment certificate valid in Malaysia (must also cover dependent, if any — can be submitted after approval)",
                                     "Inland Revenue Board of Malaysia tax registration slip",
                                     "Dependent documents (if applicable): dependent's passport copy, relationship with the applicant, dependent's contact number, email ID, residential address, and professional documents"
                                 ].map((item, index) => (
@@ -619,9 +619,9 @@ export default function DeRantauDigitalNomadVisa() {
                                     "Latest 3 months payslip",
                                     "A valid employment contract with a contract period of 3 months or more",
                                     "Letter of good conduct (issued by authority body in respective country or current residence)",
-                                    "Personal bond (to fill out the prescribed form)",
+                                    "Personal bond (to fill out the prescribed form — can be submitted after approval)",
                                     "Highest education certificate",
-                                    "Medical insurance enrolment certificate which is valid in Malaysia (must also cover dependent, if any)",
+                                    "Medical insurance enrolment certificate valid in Malaysia (must also cover dependent, if any — can be submitted after approval)",
                                     "Inland Revenue Board of Malaysia tax registration slip"
                                 ].map((item, index) => (
                                     <li key={index} className="flex items-start gap-3 p-3 bg-white rounded-xl border border-gray-100 shadow-sm">
