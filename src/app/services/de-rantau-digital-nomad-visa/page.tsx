@@ -571,15 +571,19 @@ export default function DeRantauDigitalNomadVisa() {
                             <ul className="space-y-4">
                                 {[
                                     "Passport all pages (must have a minimum of 6 empty pages and at least 14 months remaining validity)",
+                                    "Passport-sized photograph (35 × 45 mm, white background)",
                                     "Latest CV",
                                     "Latest 3 months bank statement",
                                     "Latest 3 months income statement or latest tax returns",
+                                    "Latest 3 months sales or service invoices",
                                     "A valid project contract with a contract period of 3 months or more (combination of contracts from multiple companies will also be accepted)",
+                                    "Applicant's portfolio, accolades, or awards received (for the main applicant)",
                                     "Personal bond (to fill out the prescribed form)",
                                     "Letter of good conduct (issued by authority body in respective country or current residence)",
                                     "Highest education certificate",
                                     "Medical insurance enrolment certificate which is valid in Malaysia (must also cover dependent, if any)",
-                                    "Inland Revenue Board of Malaysia tax registration slip"
+                                    "Inland Revenue Board of Malaysia tax registration slip",
+                                    "Dependent documents (if applicable): dependent's passport copy, relationship with the applicant, dependent's contact number, email ID, residential address, and professional documents"
                                 ].map((item, index) => (
                                     <li key={index} className="flex items-start gap-3 p-3 bg-white rounded-xl border border-gray-100 shadow-sm">
                                         <CheckCircle2 className="text-primary shrink-0 mt-0.5" size={20} />
