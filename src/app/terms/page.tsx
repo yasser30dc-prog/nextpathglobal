@@ -268,7 +268,7 @@ export default function TermsPage() {
                                 <div className="space-y-3">
                                     <div>
                                         <span className="font-bold text-gray-900">Corporate Office:</span><br />
-                                        Level 41, The Intermark, Vista Tower, 384, Jln Tun Razak, Kampung Datuk Keramat, 50400 Kuala Lumpur, Federal Territory of Kuala Lumpur.
+                                        Level 41, The Intermark, Vista Tower, 348, Jln Tun Razak, Kampung Datuk Keramat, 50400 Kuala Lumpur, Federal Territory of Kuala Lumpur.
                                         <div className="flex flex-col gap-1 mt-2">
                                             <a href="https://wa.me/601116695249" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline flex items-center gap-1">
                                                 <span>💬 +60 11 1669 5249</span>

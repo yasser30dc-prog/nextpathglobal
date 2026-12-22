@@ -70,7 +70,7 @@ export async function submitContactForm(formData: FormData) {
         <br />
         <p>Best regards,</p>
         <p><strong>Next Path Global Team</strong></p>
-        <p>NextPath Global Sdn Bhd<br />Level 41, The Intermark, Vista Tower, 384, Jln Tun Razak, Kampung Datuk Keramat, 50400 Kuala Lumpur, Federal Territory of Kuala Lumpur</p>
+        <p>NextPath Global Sdn Bhd<br />Level 41, The Intermark, Vista Tower, 348, Jln Tun Razak, Kampung Datuk Keramat, 50400 Kuala Lumpur, Federal Territory of Kuala Lumpur</p>
       `,
         });
 
@@ -236,7 +236,7 @@ export async function submitAppointmentForm(formData: FormData) {
         <br />
         <p>Best regards,</p>
         <p><strong>Next Path Global Team</strong></p>
-        <p><strong>Corporate Office:</strong> Level 41, The Intermark, Vista Tower, 384, Jln Tun Razak, Kampung Datuk Keramat, 50400 Kuala Lumpur, Federal Territory of Kuala Lumpur.<br />
+        <p><strong>Corporate Office:</strong> Level 41, The Intermark, Vista Tower, 348, Jln Tun Razak, Kampung Datuk Keramat, 50400 Kuala Lumpur, Federal Territory of Kuala Lumpur.<br />
         <strong>Bangladesh Office:</strong> House No- 18, Road No- 11, Dhaka- 1229, Bangladesh.</p>
       `,
         });
@@ -385,7 +385,7 @@ export async function submitAssessmentForm(formData: FormData) {
                 <br />
                 <p>Best regards,</p>
                 <p><strong>Next Path Global Team</strong></p>
-                <p>NextPath Global Sdn Bhd<br />Level 41, The Intermark, Vista Tower, 384, Jln Tun Razak, Kampung Datuk Keramat, 50400 Kuala Lumpur, Federal Territory of Kuala Lumpur</p>
+                <p>NextPath Global Sdn Bhd<br />Level 41, The Intermark, Vista Tower, 348, Jln Tun Razak, Kampung Datuk Keramat, 50400 Kuala Lumpur, Federal Territory of Kuala Lumpur</p>
             `,
         });
 
@@ -474,7 +474,7 @@ export async function submitFreeRegistrationForm(formData: FormData) {
                     <br />
                     <p>Best regards,</p>
                     <p><strong>Next Path Global Team</strong></p>
-                    <p>NextPath Global Sdn Bhd<br />Level 41, The Intermark, Vista Tower, 384, Jln Tun Razak, Kampung Datuk Keramat, 50400 Kuala Lumpur</p>
+                    <p>NextPath Global Sdn Bhd<br />Level 41, The Intermark, Vista Tower, 348, Jln Tun Razak, Kampung Datuk Keramat, 50400 Kuala Lumpur</p>
                 `,
             });
         }
@@ -623,7 +623,7 @@ export async function submitPartnerApplication(formData: FormData) {
                     <br />
                     <p>Warm regards,</p>
                     <p><strong>NextPath Global Partner Relations Team</strong></p>
-                    <p>NextPath Global Sdn Bhd (ROC: 1637994-A)<br />Level 41, The Intermark, Vista Tower, 384, Jln Tun Razak, 50400 Kuala Lumpur</p>
+                    <p>NextPath Global Sdn Bhd (ROC: 1637994-A)<br />Level 41, The Intermark, Vista Tower, 348, Jln Tun Razak, 50400 Kuala Lumpur</p>
                 `,
             });
         }

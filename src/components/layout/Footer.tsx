@@ -101,7 +101,7 @@ export default function Footer() {
                             <div>
                                 <p className="font-bold text-gray-900 mb-1">Corporate Office:</p>
                                 <p className="leading-relaxed mb-2">
-                                    Level 41, The Intermark, Vista Tower, 384, Jln Tun Razak, Kampung Datuk Keramat, 50400 Kuala Lumpur, Federal Territory of Kuala Lumpur.
+                                    Level 41, The Intermark, Vista Tower, 348, Jln Tun Razak, Kampung Datuk Keramat, 50400 Kuala Lumpur, Federal Territory of Kuala Lumpur.
                                 </p>
                                 <div className="flex flex-col gap-1">
                                     <a href="https://wa.me/601116695249" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors flex items-center gap-1">

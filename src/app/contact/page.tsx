@@ -60,7 +60,7 @@ export default function Contact() {
                                     <div>
                                         <h4 className="font-bold text-gray-900 text-lg mb-1">Corporate Office:</h4>
                                         <p className="text-gray-600 leading-relaxed mb-2">
-                                            Level 41, The Intermark, Vista Tower, 384, Jln Tun Razak, Kampung Datuk Keramat, 50400 Kuala Lumpur, Federal Territory of Kuala Lumpur.
+                                            Level 41, The Intermark, Vista Tower, 348, Jln Tun Razak, Kampung Datuk Keramat, 50400 Kuala Lumpur, Federal Territory of Kuala Lumpur.
                                         </p>
                                         <div className="flex flex-col gap-1.5 text-sm">
                                             <a href="https://wa.me/601116695249" target="_blank" rel="noopener noreferrer" className="text-gray-600 hover:text-primary transition-colors flex items-center gap-1.5 font-medium">

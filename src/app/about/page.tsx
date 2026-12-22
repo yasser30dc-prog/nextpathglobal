@@ -941,7 +941,7 @@ export default function About() {
                                 <p className="text-sm text-gray-600 mb-4 flex items-start gap-2">
                                     <MapPin size={18} className="text-primary shrink-0 mt-0.5" />
                                     <span>
-                                        Level 41, The Intermark, Vista Tower, 384, Jln Tun Razak, Kampung Datuk Keramat, 50400 Kuala Lumpur, Federal Territory of Kuala Lumpur, Malaysia.
+                                        Level 41, The Intermark, Vista Tower, 348, Jln Tun Razak, Kampung Datuk Keramat, 50400 Kuala Lumpur, Federal Territory of Kuala Lumpur, Malaysia.
                                     </span>
                                 </p>
                                 <div className="text-xs text-gray-500 mb-6">
