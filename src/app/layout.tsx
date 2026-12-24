@@ -129,16 +129,6 @@ export default function RootLayout({
         </main>
         <Footer />
         <ChatWidget />
-        {/* Metricool Tracking Pixel */}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="https://tracker.metricool.com/c3po.jpg?hash=45dcbe792fbc6fabd5b5a556493a5b97"
-          alt=""
-          width={1}
-          height={1}
-          aria-hidden="true"
-          className="pointer-events-none fixed bottom-0 left-0 opacity-0"
-        />
       </body>
     </html>
   );
